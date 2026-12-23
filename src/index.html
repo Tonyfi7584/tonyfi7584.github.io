@@ -15,12 +15,12 @@
 <style>
 /*FONTS*/
 /*BASE*/
-.sky{position:relative;overflow:hidden;height:clamp(470px,84svh,760px);background:linear-gradient(var(--sky),var(--sky2) 80%);color:var(--ink);text-align:center;padding:clamp(56px,11svh,110px) 20px 0}
+.sky{position:relative;overflow:hidden;height:clamp(470px,84svh,760px);background:linear-gradient(var(--sky),var(--sky2) 80%,var(--sky2) 97%,var(--land) 97%);color:var(--ink);text-align:center;padding:clamp(56px,11svh,110px) 20px 0}
 h1{margin:0;font:600 clamp(26px,4vw,38px)/1.2 Cormorant,Georgia,serif}
 .han{display:block;font:500 clamp(76px,17vw,148px)/1.15 "SVS Han","Songti SC","Noto Serif SC",serif;letter-spacing:.06em;margin-right:-.06em}
 .han button{all:unset;cursor:pointer;display:inline-block;transition:transform .9s cubic-bezier(.2,.7,.2,1);transform-origin:50% 90%;-webkit-tap-highlight-color:transparent}
 .han button:focus-visible{outline:3px solid var(--ink);outline-offset:0;border-radius:6px}
-.hill,#sun{position:absolute;left:0;right:0;bottom:-1px;width:100%}
+.hill,#sun{position:absolute;left:0;right:0;bottom:-2px;width:100%}
 .hill{height:46%;display:block;transition:transform 1.4s cubic-bezier(.2,.7,.2,1);transform-origin:50% 100%}
 .up .hill{transform:scaleY(1.45)}
 #sun{left:50%;right:auto;bottom:7%;width:92px;height:92px;margin-left:-46px;border-radius:50%;background:var(--sun);border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -109,7 +109,7 @@ footer a{text-decoration:underline;text-underline-offset:4px}
 <button class="go" type="button" id="catb">Wake the cat</button>
 <p class="m">For Mac and Windows. Coming soon.</p></div>
 <div class="t" id="chuxue"><div id="flakes" aria-hidden="true"></div><span class="c" lang="zh-Hans">初雪</span><h2>Chuxue</h2><p class="s">Snow for Your Screen</p>
-<p>The first snow of the year, whenever you like. It drifts down over your windows and settles on top of them, and it never needs shovelling.</p>
+<p>The first snow of the year, whenever you like. It settles on top of your windows and piles up along the bottom, until a small plow comes through to clear it. Santa flies over in December.</p>
 <button class="go" type="button" id="snowb">Let it snow</button>
 <p class="m">For Mac and Windows. Coming soon.</p></div>
 </section>
