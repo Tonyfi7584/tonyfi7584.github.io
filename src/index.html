@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Small Valley Software</title>
+<meta name="description" content="Small, quiet apps by Chris Vallis. Mingyan, Tuisong, Tingshu, a cat for your screen and the first snow.">
+<meta property="og:title" content="Small Valley Software">
+<meta property="og:description" content="Small, quiet apps by Chris Vallis.">
+<meta property="og:image" content="https://smallvalleysoftware.com/img/og.png">
+<meta property="og:url" content="https://smallvalleysoftware.com/">
+<meta name="theme-color" content="#a9b7c4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg">
+<style>
+/*FONTS*/
+/*BASE*/
+.sky{position:relative;overflow:hidden;height:clamp(470px,84svh,760px);background:linear-gradient(var(--sky),var(--sky2) 80%);color:var(--ink);text-align:center;padding:clamp(56px,11svh,110px) 20px 0}
+h1{margin:0;font:600 clamp(26px,4vw,38px)/1.2 Cormorant,Georgia,serif}
+.han{display:block;font:500 clamp(76px,17vw,148px)/1.15 "SVS Han","Songti SC","Noto Serif SC",serif;letter-spacing:.06em;margin-right:-.06em}
+.han button{all:unset;cursor:pointer;display:inline-block;transition:transform .9s cubic-bezier(.2,.7,.2,1);transform-origin:50% 90%;-webkit-tap-highlight-color:transparent}
+.han button:focus-visible{outline:3px solid var(--ink);outline-offset:0;border-radius:6px}
+.hill,#sun{position:absolute;left:0;right:0;bottom:-1px;width:100%}
+.hill{height:46%;display:block;transition:transform 1.4s cubic-bezier(.2,.7,.2,1);transform-origin:50% 100%}
+.up .hill{transform:scaleY(1.45)}
+#sun{left:50%;right:auto;bottom:7%;width:92px;height:92px;margin-left:-46px;border-radius:50%;background:var(--sun);border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+main{background:linear-gradient(var(--land),var(--deep) 40%);padding:28px 24px 0;overflow:hidden}
+.lead{margin:0 auto;max-width:26ch;font:600 clamp(27px,4.4vw,40px)/1.2 Cormorant,Georgia,serif;text-align:center;text-wrap:balance}
+section{max-width:1080px;margin:0 auto;padding:clamp(72px,12vw,132px) 0 0;display:grid;gap:36px clamp(32px,6vw,84px);align-items:center}
+.t{max-width:440px}
+h2{margin:0;font:600 clamp(40px,6vw,58px)/1.05 Cormorant,Georgia,serif}
+.c{display:block;margin:0 0 10px;font:500 26px/1.4 "SVS Han","Songti SC","Noto Serif SC",serif;color:var(--sun)}
+.s{margin:8px 0 18px;font-weight:700}
+.t p{margin:0 0 16px;text-wrap:pretty}
+.m{color:var(--dim);font-size:17px}
+.go{display:inline-block;margin:8px 0 18px;padding:11px 22px;border-radius:99px;background:var(--sun);color:#1a1206;font:700 18px/1.3 "Alegreya Sans",system-ui,sans-serif;border:0;cursor:pointer}
+@media(hover:hover){.go:hover{background:#ffd06a}}
+.ph{display:flex;justify-content:center;gap:clamp(12px,2.4vw,26px)}
+.ph img,.ph picture{display:block}
+.ph>img{width:calc(50% - 12px);max-width:258px;height:auto;border-radius:clamp(16px,3vw,28px);border:1px solid #ffffff2e}
+.ph>img:nth-child(2){margin-top:44px}
+.game{position:relative;padding:0 0 9% 0}
+.game img{display:block;height:auto}
+.game img:first-child{width:100%;border-radius:10px;border:1px solid #ffffff2e}
+.game img:last-child{position:absolute;right:-1%;bottom:0;width:23%;border-radius:clamp(8px,1.6vw,18px);border:1px solid #ffffff40}
+.duo{align-items:start}
+.duo .t{max-width:none}
+#yard{height:120px;display:flex;align-items:flex-end;margin-bottom:14px}
+#flakes{height:120px;position:relative;margin-bottom:14px;overflow:hidden;border-radius:10px}
+.horse{display:block;text-align:center;max-width:640px;padding-bottom:0}
+.horse .t{margin:0 auto}
+.horse .c{font-size:clamp(64px,11vw,104px);line-height:1.2;color:var(--foam)}
+footer{max-width:1080px;margin:clamp(88px,14vw,150px) auto 0;border-top:1px solid #ffffff24;padding:26px 0 44px;color:var(--dim);font-size:17px;display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between}
+footer p{margin:0}
+footer a{text-decoration:underline;text-underline-offset:4px}
+#cat{position:absolute;left:0;top:0;width:32px;height:32px;margin:0;z-index:5;pointer-events:none;image-rendering:pixelated;background:url(img/neko.png) -160px 0/1024px 32px no-repeat;transform-origin:50% 100%}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+.echo{position:absolute;pointer-events:none;font:500 clamp(76px,17vw,148px)/1.15 "SVS Han",serif}
+@media(max-width:600px){.hill{height:32%}#sun{width:76px;height:76px;margin-left:-38px;bottom:5%}}
+@media(min-width:820px){
+ section{grid-template-columns:1fr 1fr}
+ .wide{grid-template-columns:8fr 5fr}
+ .flip .t{order:2;justify-self:end}
+}
+@media(prefers-reduced-motion:no-preference){#sun{animation:set 5s cubic-bezier(.2,.6,.2,1) both}@keyframes set{from{transform:translateY(-90px)}}
+.echo{animation:echo 2.2s ease-out both}@keyframes echo{from{opacity:.55}to{opacity:0;transform:translateY(150px) scale(.35)}}}
+@media(prefers-reduced-motion:reduce){.han button,.hill{transition:none}.echo{display:none}}
+</style>
+</head>
+<body>
+<header class="sky" id="sky">
+<h1><span class="han" lang="zh-Hans"><button type="button" id="xiao" aria-label="小, small">小</button><button type="button" id="shan" aria-label="山, mountain">山</button><button type="button" id="gu" aria-label="谷, valley">谷</button></span>Small Valley Software</h1>
+<svg class="hill" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--far)" d="M0 60C180 75 340 212 500 212 660 212 830 60 1000 30V300H0Z"/></svg>
+<button id="sun" type="button" aria-label="The sun"></button>
+<svg class="hill" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true" style="pointer-events:none"><path fill="var(--land)" d="M0 130C190 140 330 236 500 236 670 236 800 145 1000 105V300H0Z"/></svg>
+</header>
+<main>
+<p class="lead">Small apps, made slowly. Some are quiet. One has a robot that pushes back.</p>
+
+<section id="mingyan">
+<div class="t"><span class="c" lang="zh-Hans">明言</span><h2>Mingyan</h2><p class="s">Daily Wisdom</p>
+<p>One quote above the horizon. A short reflection below it. Then the sun takes four minutes to cross the sky, and that is all that happens.</p>
+<p>Marcus Aurelius, Seneca, Thoreau, the Buddha and friends. 406 quotes, no account, no feed.</p>
+<a class="go" href="/mingyan/">Sit with one now</a>
+<p class="m">On the web today. The Android app adds one quote each morning, and is on its way to Google Play.</p></div>
+<div class="ph"><img src="img/mingyan-light.webp" width="640" height="1422" alt="Mingyan by day: a quote from Marcus Aurelius over a yellow sun on the horizon"><img src="img/mingyan-dark.webp" width="640" height="1422" alt="Mingyan by night: a quote from Emerson over a pale moon"></div>
+</section>
+
+<section id="tuisong" class="wide flip">
+<div class="t"><span class="c" lang="zh-Hans">推送</span><h2>Tuisong</h2><p class="s">Crate Puzzle</p>
+<p>You push the crates. SPITE, a small robot with a large personality, pushes them back.</p>
+<p>53 levels of lasers, ice and one-way doors, a new puzzle every day, and running commentary nobody asked for.</p>
+<a class="go" href="/tuisong/">Play in your browser</a>
+<p class="m">On the web today. Android is on its way to Google Play.</p></div>
+<div class="game"><img src="img/tuisong-wide.webp" width="1600" height="1000" alt="Tuisong level 43, Security clearance: two lasers, four crates, one button and SPITE the robot"><img src="img/tuisong-phone.webp" width="640" height="1385" alt="Tuisong on a phone, drawn as a handheld console" loading="lazy"></div>
+</section>
+
+<section id="tingshu">
+<div class="t"><span class="c" lang="zh-Hans">听书</span><h2>Tingshu</h2><p class="s">Audiobook Player</p>
+<p>Point it at a folder of audiobooks and press play. It remembers your place in every one.</p>
+<p>Chapters, a sleep timer that fades out, Android Auto, casting to your speakers. No shop, no account, no ads.</p>
+<p class="m">For Android. On its way to Google Play.</p></div>
+<div class="ph"><img src="img/tingshu-1.webp" width="640" height="1422" alt="Tingshu's library of audiobooks" loading="lazy"><img src="img/tingshu-2.webp" width="640" height="1422" alt="Tingshu playing Walden" loading="lazy"></div>
+</section>
+
+<section class="duo">
+<div class="t" id="miaomiao"><div id="yard"></div><span class="c" lang="zh-Hans">喵喵</span><h2>Miaomiao</h2><p class="s">A Cat for Your Screen</p>
+<p>It chases your mouse. It washes, yawns and falls asleep. It has done this on computer screens for over thirty years and has never once been useful.</p>
+<button class="go" type="button" id="catb">Wake the cat</button>
+<p class="m">For Mac and Windows. Coming soon.</p></div>
+<div class="t" id="chuxue"><div id="flakes" aria-hidden="true"></div><span class="c" lang="zh-Hans">初雪</span><h2>Chuxue</h2><p class="s">Snow for Your Screen</p>
+<p>The first snow of the year, whenever you like. It drifts down over your windows and settles on top of them, and it never needs shovelling.</p>
+<button class="go" type="button" id="snowb">Let it snow</button>
+<p class="m">For Mac and Windows. Coming soon.</p></div>
+</section>
+
+<section class="horse" id="baima">
+<div class="t"><span class="c" lang="zh-Hans">白马</span><h2>Baima</h2><p class="s">Tranche Momentum</p>
+<p>A white horse. Still in the stable. More when it is ready.</p></div>
+</section>
+
+<footer><p>Made by Chris Vallis. <span lang="zh-Hans" style="font-family:'SVS Han',serif">小山谷</span> means small mountain valley.</p><p><a href="/privacy/">Privacy</a></p></footer>
+</main>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div id="cat" aria-hidden="true"></div>
+<script>
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// ---- the cat: the original public-domain sprites, 32 frames of 32x32
+const cat=$('cat'),K=matchMedia('(min-width:820px)').matches?2:1.6;
+const F={sit:[0,0],wash:[1,0],scratch:[2,3],yawn:[4,4],sleep:[5,6],awake:[7,7],U:[8,9],D:[10,11],L:[12,13],R:[14,15],UL:[16,17],UR:[18,19],DL:[20,21],DR:[22,23]};
+let cx=0,cy=0,mx=0,my=0,on=false,st='sleep',n=0,tick=0,dog=false,seen=false;
+const set=s=>{if(s!==st){st=s;n=0}};
+const draw=()=>{const f=F[st][st==='sleep'?(tick>>2)&1:tick&1];cat.style.backgroundPosition=-32*f+'px 0';cat.style.transform=`translate(${Math.round(cx-16)}px,${Math.round(cy-32)}px) scale(${K})`};
+const home=()=>{const r=$('yard').getBoundingClientRect();cx=r.left+scrollX+34;cy=r.bottom+scrollY};
+const goal=(x,y)=>{mx=Math.min(Math.max(x+scrollX,24),document.documentElement.clientWidth-24);my=Math.min(y+scrollY+20,document.documentElement.scrollHeight-4)};
+function step(){tick++;n++;
+  if(!on){draw();return}
+  const dx=mx-cx,dy=my-cy,d=Math.hypot(dx,dy),far=d>26;
+  if(st==='sleep'||st==='sit'||st==='wash'||st==='scratch'||st==='yawn'){
+    if(far)set('awake');
+    else if(st==='sit'&&n>5)set('wash');else if(st==='wash'&&n>12)set('scratch');else if(st==='scratch'&&n>5)set('yawn');else if(st==='yawn'&&n>7)set('sleep');
+  }else if(st==='awake'){if(n>3)set('R')}
+  else if(!far)set('sit');
+  if(!['sleep','sit','wash','scratch','yawn','awake'].includes(st)){
+    const v=Math.min(d,d>900?70:d>400?36:19);cx+=dx/d*v;cy+=dy/d*v;
+    const a=Math.atan2(dy,dx)*180/Math.PI;
+    set(a>-22&&a<=22?'R':a>22&&a<=67?'DR':a>67&&a<=112?'D':a>112&&a<=157?'DL':a<=-22&&a>-67?'UR':a<=-67&&a>-112?'U':a<=-112&&a>-157?'UL':'L');
+  }
+  draw()}
+home();draw();addEventListener('resize',()=>{if(!on){home();draw()}});addEventListener('load',()=>{if(!on){home();draw()}});document.fonts&&document.fonts.ready.then(()=>{if(!on){home();draw()}});
+setInterval(()=>{if(!document.hidden)step()},125);
+const look=(x,y)=>{if(on)goal(x,y)};
+addEventListener('pointermove',e=>look(e.clientX,e.clientY),{passive:true});
+addEventListener('pointerdown',e=>look(e.clientX,e.clientY),{passive:true});
+const bed=()=>{const r=$('yard').getBoundingClientRect();return[r.left+scrollX+34,r.bottom+scrollY]};
+$('catb').onclick=e=>{on=!on;$('catb').textContent=on?(dog?'Send the dog to bed':'Send the cat to bed'):(dog?'Wake the dog':'Wake the cat');if(on)goal(e.clientX||cx+80,e.clientY||cy-scrollY);else{[cx,cy]=bed();set('sleep');draw()}};
+// ---- the snow
+const cv=$('snow'),g=cv.getContext('2d');let W,H,fl=[],want=0,run=false,drift=[],pr=1;
+const size=()=>{pr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*pr;cv.height=H*pr;g.setTransform(pr,0,0,pr,0,0);drift=new Float32Array(Math.ceil(W/4)+2)};size();addEventListener('resize',size);
+const flake=y=>({x:Math.random()*W,y,r:1+Math.random()*2.4,v:.5+Math.random()*1.1,p:Math.random()*7,w:.3+Math.random()*.7});
+function fall(){g.clearRect(0,0,W,H);
+  if(fl.length<want&&Math.random()<.7)fl.push(flake(-6));
+  g.fillStyle='#fff';g.strokeStyle='#5c708388';g.lineWidth=.6;
+  for(let i=fl.length;i--;){const f=fl[i];f.p+=.018;f.y+=f.v*(want>200?2:1);f.x+=Math.sin(f.p)*f.w;
+    const b=Math.max(0,Math.min(drift.length-1,f.x/4|0));
+    if(f.y>H-drift[b]){if(want&&drift[b]<(want>200?120:26)){for(let j=-3;j<4;j++)if(b+j>=0&&b+j<drift.length)drift[b+j]+=f.r*.16*(4-Math.abs(j))/4}
+      if(want)fl[i]=flake(-6);else fl.splice(i,1);continue}
+    g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fill();if(f.y<H)g.stroke()}
+  let deep=0;for(let i=0;i<drift.length;i++){if(!want)drift[i]*=.985;deep=Math.max(deep,drift[i])}
+  if(deep>.3){for(let i=1;i<drift.length-1;i++)drift[i]=drift[i]*.98+(drift[i-1]+drift[i+1])*.01;g.fillStyle='#eef3f6';g.beginPath();g.moveTo(0,H);for(let i=0;i<drift.length;i++)g.lineTo(i*4,H-drift[i]);g.lineTo(W,H);g.fill()}
+  if(want||fl.length||deep>.3)requestAnimationFrame(fall);else{run=false;g.clearRect(0,0,W,H)}}
+const snow=k=>{want=k;$('snowb').textContent=k?'Enough snow':'Let it snow';if(k&&calm){fl=[];for(let i=0;i<k;i++)fl.push(flake(Math.random()*H));want=0;g.clearRect(0,0,W,H);g.fillStyle='#fff';fl.forEach(f=>{g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fill()});want=k;return}
+  if(!k&&calm){fl=[];g.clearRect(0,0,W,H);return}if(!run){run=true;fall()}};
+$('snowb').onclick=()=>snow(want?0:Math.min(150,W/7|0));
+{const b=$('flakes');let s='',q=7;const R=()=>(q=q*16807%2147483647)/2147483647;for(let i=0;i<40;i++)s+=`<circle cx="${R()*340|0}" cy="${R()*R()*112+4|0}" r="${(1+R()*2.6).toFixed(1)}" fill="#fff" opacity="${(.3+R()*.6).toFixed(2)}"/>`;b.innerHTML=`<svg width="340" height="120" viewBox="0 0 340 120">${s}</svg>`}
+// ---- if you are reading this you have already found them
+$('xiao').onclick=()=>{const b=$('xiao');b.k=(b.k||0)+1;b.style.transform=b.k%5?`scale(${[1,.72,.5,.32,.18][b.k%5]})`:''};
+$('shan').onclick=()=>$('sky').classList.toggle('up');
+$('gu').onclick=()=>{const r=$('gu').getBoundingClientRect(),s=$('sky').getBoundingClientRect();for(let i=0;i<4;i++)setTimeout(()=>{const e=document.createElement('span');e.className='echo';e.lang='zh-Hans';e.textContent='谷';e.style.left=r.left-s.left+(i%2?26:-26)*i+'px';e.style.top=r.top-s.top+'px';$('sky').append(e);setTimeout(()=>e.remove(),2300)},i*420)};
+let taps=0;$('sun').onclick=()=>{if(++taps===7){taps=0;snow(want>200?0:420)}};
+let typed='';addEventListener('keydown',e=>{if(e.key.length!==1)return;typed=(typed+e.key.toLowerCase()).slice(-6);
+  if(typed.endsWith('snow'))snow(want?0:420);
+  if(typed.endsWith('woof')||typed.endsWith('meow')){dog=typed.endsWith('woof');cat.style.backgroundImage=`url(img/${dog?'dog':'neko'}.png)`;if(!on)$('catb').click();else $('catb').textContent=dog?'Send the dog to bed':'Send the cat to bed'}});
+</script>
+</body>
+</html>
