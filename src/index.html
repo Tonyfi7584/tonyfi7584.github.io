@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Small Valley Software</title>
-<meta name="description" content="Small, quiet apps by Chris Vallis. Mingyan, Tuisong, Tingshu, a cat for your screen and the first snow.">
+<meta name="description" content="Small, quiet apps by Chris Vallis. Quotes, puzzles, audiobooks, weather, recipes, a cat for your screen and the first snow.">
 <meta property="og:title" content="Small Valley Software">
 <meta property="og:description" content="Small, quiet apps by Chris Vallis.">
 <meta property="og:image" content="https://smallvalleysoftware.com/img/og.png">
@@ -35,16 +35,21 @@ h2{margin:0;font:600 clamp(40px,6vw,58px)/1.05 Cormorant,Georgia,serif}
 .m{color:var(--dim);font-size:17px}
 .go{display:inline-block;margin:8px 0 18px;padding:11px 22px;border-radius:99px;background:var(--sun);color:#1a1206;font:700 18px/1.3 "Alegreya Sans",system-ui,sans-serif;border:0;cursor:pointer}
 @media(hover:hover){.go:hover{background:#ffd06a}}
-.ph{display:flex;justify-content:center;gap:clamp(12px,2.4vw,26px)}
+.ph{display:flex;justify-content:center;align-items:flex-start;gap:clamp(12px,2.4vw,26px)}
 .ph img,.ph picture{display:block}
 .ph>img{width:calc(50% - 12px);max-width:258px;height:auto;border-radius:clamp(16px,3vw,28px);border:1px solid #ffffff2e}
-.ph>img:nth-child(2){margin-top:44px}
+.more{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));order:3;gap:24px clamp(16px,3vw,32px)}
+.more figure{margin:0}.more img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:1px solid #ffffff2e}
+.more figcaption{margin-top:10px;color:var(--dim);font-size:17px}
+.more.one{grid-template-columns:minmax(0,520px);justify-content:center}
+.big{grid-column:1/-1}.big img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #ffffff2e}.big p{margin:12px 0 0}
 .game{position:relative;padding:0 0 9% 0}
 .game img{display:block;height:auto}
 .game img:first-child{width:100%;border-radius:10px;border:1px solid #ffffff2e}
 .game img:last-child{position:absolute;right:-1%;bottom:0;width:23%;border-radius:clamp(8px,1.6vw,18px);border:1px solid #ffffff40}
 .desk canvas{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #ffffff2e;background:#22303b}
-.horse{display:block;text-align:center;max-width:640px;padding-bottom:0}
+.horse{display:block;text-align:center}
+.horse .big{margin-top:40px}
 .horse .t{margin:0 auto}
 .horse .c{font-size:clamp(64px,11vw,104px);line-height:1.2;color:var(--foam)}
 footer{max-width:1080px;margin:clamp(88px,14vw,150px) auto 0;border-top:1px solid #ffffff24;padding:26px 0 44px;color:var(--dim);font-size:17px;display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between}
@@ -100,8 +105,29 @@ footer a{text-decoration:underline;text-underline-offset:4px}
 <p>Chapters, a sleep timer that fades out, Android Auto, casting to your speakers. No shop, no account, no ads.</p>
 <p class="m">For Android. On its way to Google Play.</p></div>
 <div class="ph"><img src="img/tingshu-1.webp" width="640" height="1422" alt="Tingshu's library of audiobooks" loading="lazy"><img src="img/tingshu-2.webp" width="640" height="1422" alt="Tingshu playing Walden" loading="lazy"></div>
+<div class="more one"><figure><img src="img/tingshu-widgets.webp" width="1080" height="810" loading="lazy" alt="Two Tingshu widgets, one with a large cover"><figcaption>On your home screen</figcaption></figure><!--TCAR--></div>
 </section>
 
+<section id="yubao" class="flip">
+<div class="t"><span class="c" lang="zh-Hans">预报</span><h2>Yubao</h2><p class="s">Weather Forecast</p>
+<p>The next two days, hour by hour. What it is, what it feels like, and when the rain starts.</p>
+<p>Radar with the wind drawn over it. No account, no ads, no stories about the weather.</p>
+<p class="m">For Android. In the works.</p></div>
+<div class="ph"><img src="img/yubao-1.webp" width="640" height="1422" alt="Yubao's forecast on a clear, cold night" loading="lazy"><img src="img/yubao-2.webp" width="640" height="1422" alt="Yubao's forecast in light mode" loading="lazy"></div>
+<div class="more one"><figure><img src="img/yubao-widgets.webp" width="1080" height="810" loading="lazy" alt="Two Yubao widgets showing minus five and clear"><figcaption>On your home screen</figcaption></figure><!--YCAR--></div>
+</section>
+
+<section id="caipu">
+<div class="t"><span class="c" lang="zh-Hans">菜谱</span><h2>Caipu</h2><p class="s">Recipes and Groceries</p>
+<p>Tick what is in the pantry. Caipu shows what you can cook tonight, and how few things you would have to buy for the rest.</p>
+<p>Then it writes the list. Shake the phone when you cannot decide.</p>
+<p class="m">For Android. In the works.</p></div>
+<div class="ph"><img src="img/caipu-1.webp" width="640" height="1422" alt="Recipes sorted by how many items you would need to buy" loading="lazy"><img src="img/caipu-2.webp" width="640" height="1422" alt="A salmon recipe with its ingredients" loading="lazy"></div>
+<div class="more one"><figure><img src="img/caipu-widgets.webp" width="1080" height="810" loading="lazy" alt="Two Caipu widgets suggesting a recipe"><figcaption>On your home screen</figcaption></figure></div>
+</section>
+
+<!--CHUFA-->
+<!--XUELI-->
 <section id="miaomiao" class="wide flip">
 <div class="t"><span class="c" lang="zh-Hans">喵喵</span><h2>Miaomiao</h2><p class="s">A Cat for Your Screen</p>
 <p>It chases your mouse. It washes, yawns and falls asleep. It has done this on computer screens for over thirty years and has never once been useful.</p>
@@ -120,7 +146,9 @@ footer a{text-decoration:underline;text-underline-offset:4px}
 
 <section class="horse" id="baima">
 <div class="t"><span class="c" lang="zh-Hans">白马</span><h2>Baima</h2><p class="s">Tranche Momentum</p>
-<p>A white horse. Still in the stable. More when it is ready.</p></div>
+<p>A white horse for a patient plan. It ranks the market once a day, works in eight small slices, and most mornings tells you there is nothing to do.</p>
+<p class="m">For Mac. Still in the stable.</p></div>
+<div class="big"><img src="img/baima.webp" width="1800" height="1125" loading="lazy" alt="Baima's terminal: today's action, market health, holdings and a wall of charts"><p class="m">Shown with invented companies and made-up prices. Not investment advice.</p></div>
 </section>
 
 <footer><p>Made by Chris Vallis. <span lang="zh-Hans" style="font-family:'SVS Han',serif">小山谷</span> means small mountain valley.</p><p><a href="/privacy/">Privacy</a></p></footer>
