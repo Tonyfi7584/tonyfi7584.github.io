@@ -1,8 +1,9 @@
 {
-  // Cloudflare: serves the home page. Mingyan and Tuisong are their own projects, on /mingyan and /tuisong
+  // Cloudflare: serves the home page, and /api/cameras for Yubao. Mingyan and Tuisong are their own projects, on /mingyan and /tuisong
   "name": "smallvalleysoftware",
+  "main": "worker/index.js",
   "workers_dev": false,
   "routes": [{ "pattern": "smallvalleysoftware.com/*", "zone_name": "smallvalleysoftware.com" }],
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "." }
+  "assets": { "directory": ".", "binding": "ASSETS" }
 }
