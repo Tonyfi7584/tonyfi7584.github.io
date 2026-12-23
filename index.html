@@ -2,139 +2,276 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Small Valley Software</title>
-<meta name="description" content="Software, thoughtfully made. Small apps by Chris Vallis: weather, plows, quotes, a crate puzzle, audiobooks, recipes and a cat for your screen.">
-<meta property="og:title" content="Small Valley Software">
-<meta property="og:description" content="Software, thoughtfully made.">
-<meta property="og:image" content="https://smallvalleysoftware.com/img/og.png">
-<meta property="og:url" content="https://smallvalleysoftware.com/">
-<meta name="theme-color" content="#a9b7c4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/icon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>flowpilot - Visual Workflow Automation for .NET | Self-Hosted Open Source</title>
+<meta name="description" content="flowpilot is an open-source, self-hosted alternative to n8n and Zapier built for .NET. Design visual workflows, run durable executions, and generate automations with AI. Download the Windows release and get started in minutes.">
+<meta name="keywords" content="flowpilot, workflow automation, n8n alternative, zapier alternative, self-hosted automation, durable execution, visual workflow builder, .NET automation, ASP.NET Core, C#, Docker, low-code, no-code, LLM, AI generation, approval workflow, integration platform, iPaaS, workflow engine, open source">
+<meta name="author" content="flowpilot contributors">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/Tonyfi7584/flowpilot">
+<meta property="og:type" content="website">
+<meta property="og:title" content="flowpilot - Visual Workflow Automation for .NET">
+<meta property="og:description" content="Open-source n8n alternative for .NET: visual workflows, durable execution and AI generation. Self-hosted and free to run on your own machine.">
+<meta property="og:url" content="https://github.com/Tonyfi7584/flowpilot/releases">
+<meta property="og:site_name" content="flowpilot">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="flowpilot - Visual Workflow Automation for .NET">
+<meta name="twitter:description" content="Open-source n8n alternative for .NET with visual workflows, durable execution and AI generation. Self-hosted.">
+<meta name="theme-color" content="#1f2937">
 <style>
-@font-face{font-family:"Cormorant";font-weight:600;font-display:swap;src:url(/fonts/cormorant-600.woff2) format("woff2")}@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(/fonts/alegreya-400.woff2) format("woff2")}@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(/fonts/alegreya-700.woff2) format("woff2")}@font-face{font-family:"SVS Han";font-weight:500;font-display:swap;src:url(/fonts/han-500.woff2) format("woff2")}
-:root{color-scheme:light dark;--sky:light-dark(#a9b7c4,#11161c);--sky2:light-dark(#e4e8ea,#33414f);--ink:light-dark(#1a232c,#e8edf1);--ink2:light-dark(#26323d,#c3cdd5);--far:light-dark(#8797a5,#1d2731);--land:light-dark(#0a0d10,#07090b);--panel:#141a20;--foam:#e8edf1;--dim:#a3b0bb;--sun:light-dark(#f4b73b,#f3d08a);--hot:light-dark(#1a232c,#f3d08a)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;position:relative;overflow-x:clip;background:var(--land);color:var(--foam);font:400 20px/1.5 "Alegreya Sans",system-ui,sans-serif}
-a{color:inherit}
-p{text-wrap:pretty}
-:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
-
-.sky{position:relative;overflow:hidden;background:linear-gradient(var(--sky),var(--sky2) 88%);color:var(--ink)}
-.in{max-width:1088px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:Cormorant,Georgia,serif;font-weight:600;margin:0;text-wrap:balance}
-[lang=zh-Hans]{font-family:"SVS Han","Songti SC","Noto Serif SC",serif;font-weight:500}
-.hill{position:absolute;left:0;bottom:-1px;width:100%;display:block;pointer-events:none}
-.far{height:330px;transition:transform 1.4s cubic-bezier(.2,.7,.2,1);transform-origin:50% 100%}.up .far{transform:scaleY(1.45)}
-.near{height:130px}
-.go{display:inline-block;padding:11px 24px;border-radius:99px;background:var(--sun);color:#1a1206;font:700 20px/1.4 "Alegreya Sans",system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer}
-@media(hover:hover){.go:hover{background:#ffd97f}}
-.more{padding:10px 0;text-underline-offset:5px}
-@media(hover:hover){.more:hover,footer a:hover{color:var(--sun)}}
-.d{color:var(--dim)}
-footer{margin-top:96px;padding-bottom:44px;font-size:18px;color:var(--dim)}
-footer .in>div{border-top:1px solid #ffffff24;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;align-items:center}
-footer p{margin:0}footer a{display:inline-block;padding:8px 0;text-underline-offset:5px}footer nav{display:flex;gap:28px}
-#cat[hidden]{display:none}
-#cat{position:absolute;left:0;top:0;width:32px;height:32px;margin:0;z-index:5;pointer-events:none;image-rendering:pixelated;background:url(/img/neko.png) -160px 0/1024px 32px no-repeat;transform-origin:50% 100%}
-#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
-
-.sky{padding-top:52px}
-.name{position:relative;text-align:center;pointer-events:none;z-index:1}.name button{pointer-events:auto!important}
-.han{display:block;font-size:clamp(68px,8vw,100px);line-height:1.15;letter-spacing:.06em;margin-right:-.06em}
-.han button{all:unset;cursor:pointer;display:inline-block;transition:transform .9s cubic-bezier(.2,.7,.2,1);transform-origin:50% 90%;-webkit-tap-highlight-color:transparent}
-.han button:focus-visible{outline:3px solid var(--ink);border-radius:6px}
-.name h1{font-size:30px;line-height:1.2}
-#title{all:unset;padding:6px 12px;-webkit-tap-highlight-color:transparent}#title:focus-visible{outline:3px solid var(--ink);border-radius:6px}
-.name p{margin:2px 0 0;color:var(--ink2)}
-#sun{position:absolute;left:50%;bottom:62px;width:84px;height:84px;margin-left:-42px;border-radius:50%;background:var(--sun);border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.free{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px 40px;margin-top:36px;pointer-events:none}
-.free .w{flex:1 1 320px;max-width:460px;padding-top:36px}.free .w>*{pointer-events:auto}
-.free .tag{margin:0 0 12px;font-weight:700;color:var(--hot)}
-.free h2{font-size:clamp(42px,5vw,60px);line-height:1.05}
-.slides,.shots{display:grid}.slides>*,.shots>*{grid-area:1/1;transition:opacity .5s,visibility .5s}
-.slides>:not(.on),.shots>:not(.on){opacity:0;visibility:hidden}
-.slides p{margin:16px 0 0}.slides .soon{margin:6px 0 18px;color:var(--ink2)}
-.ctl{display:flex;align-items:center;gap:2px;margin:12px 0 0 -14px;width:max-content}
-.ctl button{all:unset;box-sizing:border-box;min-width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
-.ctl button:focus-visible{outline:3px solid var(--ink);border-radius:8px}
-.ctl i{width:13px;height:13px;border-radius:50%;border:2px solid var(--hot)}.ctl [aria-pressed=true] i{background:var(--hot)}
-#pause{padding:0 12px;font-size:18px}
-.shots{flex:0 1 300px;height:660px;margin:0 auto -40px;align-items:start}
-.shots img{display:block;width:100%;height:auto;border-radius:30px;border:1px solid #ffffff40}
-main{padding-top:84px}
-main h2{font-size:40px;line-height:1.1}
-.now{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:56px 48px;margin-top:30px}
-.pic{display:block;height:300px;overflow:hidden;border-radius:14px;background:#1d2731}
-.pic img{display:block}.pic.wide img{width:100%;height:100%;object-fit:cover}
-.pic.tall{padding-top:32px}.pic.tall img{width:270px;height:auto;margin:0 auto;border-radius:28px;border:1px solid #ffffff40}
-.now h3{font-size:34px;line-height:1.1;margin-top:22px}
-.zh{margin:6px 0 0;color:var(--sun)}.now p{margin:12px 0 0}.now .zh{margin-top:6px}.now .d{margin-top:8px}
-.act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:18px}
-#works{margin-top:100px}
-.list{list-style:none;margin:18px 0 0;padding:0}
-.list li{display:grid;grid-template-columns:270px 1fr 130px auto;gap:0 28px;align-items:center;padding:20px 0;border-top:1px solid #ffffff24}
-.list h3{font:700 21px/1.3 "Alegreya Sans",system-ui,sans-serif}.list p{margin:0}.list .zh{margin-top:2px}
-@media(max-width:760px){.list li{grid-template-columns:1fr auto;gap:4px 20px}.list li>div,.list li>.l{grid-column:1/-1}}
-.echo{position:absolute;pointer-events:none;line-height:1.15;font-size:clamp(68px,8vw,100px)}
-#goat{position:absolute;left:-100px;bottom:0;width:84px;height:70px;margin-left:-42px;transform-origin:50% 100%;pointer-events:none}
-#goat[hidden],#meh[hidden]{display:none}#goat svg{display:block;overflow:visible}
-#meh{position:absolute;left:50%;bottom:82px;margin:0;transform:translateX(-50%);white-space:nowrap;padding:2px 14px;border-radius:99px;background:#f3ecdd;color:#1a1206;font-weight:700}
-@media(max-width:759px){#goat{z-index:2}}
-.lg{transform-box:fill-box;transform-origin:50% 0}
-.walk .a{animation:step .5s ease-in-out infinite alternate}.walk .b{animation:step .5s ease-in-out infinite alternate-reverse}
-@keyframes step{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
-@media(prefers-reduced-motion:no-preference){.echo{animation:echo 2.2s ease-out both}@keyframes echo{from{opacity:.55}to{opacity:0;transform:translateY(150px) scale(.35)}}}
-@media(prefers-reduced-motion:reduce){.han button,.far,.slides>*,.shots>*{transition:none}.echo{display:none}.walk .lg{animation:none}}
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    color: #23272f;
+    background: #f6f8fb;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { line-height: 1.25; color: #12161f; margin: 0 0 0.6em 0; }
+  h1 { font-size: 2.1rem; letter-spacing: -0.5px; }
+  h2 { font-size: 1.45rem; margin-top: 0; }
+  h3 { font-size: 1.1rem; }
+  p { margin: 0 0 1em 0; }
+  a { color: #1d4ed8; }
+  ul, ol { margin: 0 0 1em 0; padding-left: 1.35em; }
+  li { margin-bottom: 0.55em; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.9em;
+    background: #eef2f8;
+    padding: 2px 6px;
+    border-radius: 5px;
+  }
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    h1 { font-size: 1.65rem; }
+    h2 { font-size: 1.25rem; }
+  }
 </style>
 </head>
 <body>
-<header class="sky" id="sky">
-<svg class="hill far" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--far)" d="M0 60C180 75 340 212 500 212 660 212 830 60 1000 30V300H0Z"/></svg>
-<button id="sun" type="button" aria-label="The sun"></button>
-<div id="goat" hidden aria-hidden="true"><svg viewBox="0 0 84 70" width="84" height="70"><g stroke="#cfc6b4" stroke-width="5" stroke-linecap="round"><path class="lg b" d="M25 44V65"/><path class="lg a" d="M52 44V65"/></g><g stroke="#f3ecdd" stroke-width="5" stroke-linecap="round"><path class="lg a" d="M31 44V66"/><path class="lg b" d="M58 44V66"/></g><path d="M17 31L9 22" stroke="#f3ecdd" stroke-width="6" stroke-linecap="round"/><path fill="#f3ecdd" d="M16 38C14 27 24 25 34 26 44 27 50 25 55 17L60 9 73 14C74 22 68 28 65 36 63 46 57 49 48 49 40 52 32 52 26 49 19 49 17 45 16 38Z"/><path fill="#f3ecdd" d="M57 8C61 3 68 4 72 8L82 17C84 20 81 23 77 22L63 20Z"/><path fill="none" stroke="#8d8069" stroke-width="4" stroke-linecap="round" d="M64 6C61-3 54-6 47-4"/><path fill="#cfc6b4" d="M60 9L49 11C51 16 57 16 62 13ZM72 22L77 23 74 33Z"/><circle cx="70" cy="11" r="1.8" fill="#1a1206"/></svg><p id="meh" hidden>Meh-eh-eh-eh</p></div>
-<div class="name">
-<h1><span class="han" lang="zh-Hans"><button type="button" id="xiao" aria-label="小, small">小</button><button type="button" id="shan" aria-label="山, mountain">山</button><button type="button" id="gu" aria-label="谷, valley">谷</button></span><button type="button" id="title">Small Valley Software</button></h1>
-<p>Software, thoughtfully made.</p>
+
+<div style="max-width: 880px; margin: 0 auto; padding: 0 20px 80px 20px;">
+
+  <header style="text-align: center; padding: 56px 0 28px 0;">
+    <h1 style="margin-bottom: 18px;">⚡ flowpilot - Automate Work Without Writing Code</h1>
+    <p style="font-size: 1.08rem; color: #4b5563; max-width: 640px; margin: 0 auto 30px auto;">
+      An open-source alternative to n8n and Zapier, built for the .NET world. Draw your workflows on a visual canvas, let flowpilot run them reliably in the background, and use AI to generate new automations from a simple description. Everything runs on your own computer — your data never leaves it.
+    </p>
+
+    <a href="https://github.com/Tonyfi7584/flowpilot/releases"
+       style="display: inline-block; background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 100%); color: #ffffff; text-decoration: none; font-weight: 700; font-size: 1.12rem; padding: 18px 40px; border-radius: 14px; box-shadow: 0 10px 26px rgba(124, 58, 237, 0.34); border: 1px solid rgba(255,255,255,0.18);">
+      ⬇️ Download flowpilot for Windows
+    </a>
+
+    <p style="margin: 16px 0 0 0; font-size: 0.92rem; color: #6b7280;">
+      Free and open source · Self-hosted · No account required
+    </p>
+  </header>
+
+  <main>
+
+    <section style="background: #ffffff; border-radius: 16px; padding: 34px 30px; margin-bottom: 26px; box-shadow: 0 6px 22px rgba(17, 24, 39, 0.07);">
+      <h2>🧭 What Is flowpilot?</h2>
+      <p>
+        flowpilot is a self-hosted workflow automation platform. If you have ever copied information from one app into another by hand — a form submission into a spreadsheet, a new order into an email, a support ticket into a chat channel — flowpilot can do that work for you, automatically, on a schedule or the moment something happens.
+      </p>
+      <p>
+        Unlike cloud-only tools, flowpilot is designed to be installed and run by you. That means no monthly subscription, no per-task billing, and no sending your private business data to a third party. You connect the apps you already use, drag blocks onto a canvas, connect them with lines, and press run. The visual builder shows exactly what happened at every step, so when something goes wrong you can see precisely where.
+      </p>
+      <p>
+        The "durable execution" part is what makes flowpilot dependable. A workflow that takes hours, waits for a human to approve something, or pauses for a day before continuing will survive a restart, a crash, or a network drop and pick up exactly where it left off. Your automations don't silently disappear halfway through.
+      </p>
+    </section>
+
+    <section style="background: #ffffff; border-radius: 16px; padding: 34px 30px; margin-bottom: 26px; box-shadow: 0 6px 22px rgba(17, 24, 39, 0.07);">
+      <h2>✨ What You Can Do With It</h2>
+
+      <h3>🎨 Build workflows visually</h3>
+      <p>
+        A drag-and-drop canvas lets you design an automation as a simple flow chart. Add a trigger, add actions, connect them together. No scripting is required — but if you want to drop in a custom step, you can.
+      </p>
+
+      <h3>🤖 Generate automations with AI</h3>
+      <p>
+        Describe what you want in plain language — "when a new file appears in this folder, summarize it and email me the summary" — and flowpilot drafts the workflow for you. You review it, adjust the blocks, and save it. This is the fastest way to get started if you are not sure which steps you need.
+      </p>
+
+      <h3>✅ Approval workflows that wait for people</h3>
+      <p>
+        Some processes need a human in the loop: an expense request, a content review, a purchase sign-off. flowpilot pauses the workflow, notifies the right person, and resumes as soon as they approve or reject. The execution stays alive for as long as it takes.
+      </p>
+
+      <h3>🔌 Connect the tools you already use</h3>
+      <p>
+        flowpilot ships with a library of ready-made connectors for common services, plus generic building blocks for web requests, file handling, scheduling, and data transformation. If a service speaks HTTP, flowpilot can talk to it.
+      </p>
+
+      <h3>♻️ Recover from failures automatically</h3>
+      <p>
+        Every run is recorded step by step. If a step fails, the workflow retries with a backoff delay instead of giving up. If your machine reboots mid-run, the workflow resumes from the last completed step rather than starting over.
+      </p>
+
+      <h3>🔒 Stay in full control of your data</h3>
+      <p>
+        Because flowpilot runs on your own machine, credentials, payloads, and logs stay local. You decide how long history is kept and who can access the editor.
+      </p>
+    </section>
+
+    <section style="background: #ffffff; border-radius: 16px; padding: 34px 30px; margin-bottom: 26px; box-shadow: 0 6px 22px rgba(17, 24, 39, 0.07);">
+      <h2>🚀 Getting Started on Windows</h2>
+      <p>
+        The steps below assume no technical background at all. Follow them in order and you will have flowpilot running shortly.
+      </p>
+
+      <ol style="font-size: 1.02rem;">
+        <li>
+          <strong>Open the download page.</strong> Go to the official release page using the link in the section below. This is the only place you should get flowpilot from.
+        </li>
+        <li>
+          <strong>Pick the newest release.</strong> The releases are listed with the most recent at the top. Look at the top entry and use its download area.
+        </li>
+        <li>
+          <strong>Finish the download.</strong> Your browser will show progress in the download bar. Wait until it reports complete before continuing — a partially downloaded file will not work.
+        </li>
+        <li>
+          <strong>Open the downloaded item.</strong> You can find it in your Downloads folder, or click the download entry in your browser and choose the option to open it. If Windows shows a blue "Windows protected your PC" box, click <em>More info</em> and then <em>Run anyway</em>.
+        </li>
+        <li>
+          <strong>Follow the on-screen prompts.</strong> Accept the default choices unless you have a specific reason to change them. When it finishes, flowpilot will launch.
+        </li>
+        <li>
+          <strong>Open the workflow editor.</strong> Your browser will open the flowpilot dashboard automatically. If it does not, open your browser and go to the address shown in the flowpilot window.
+        </li>
+        <li>
+          <strong>Create your first workflow.</strong> Click the button to create a new workflow, choose a trigger, and add an action. Save it, then press run to test.
+        </li>
+      </ol>
+
+      <p style="background: #f0f7ff; border-left: 4px solid #2563eb; padding: 16px 18px; border-radius: 10px; margin-top: 22px;">
+        <strong>Good first test:</strong> create a workflow that runs on a schedule every minute and simply writes a line to the log. Once you see it appear, you know your installation is healthy. Then swap in real actions.
+      </p>
+    </section>
+
+    <section style="background: linear-gradient(135deg, #eef3ff 0%, #f7f0ff 100%); border-radius: 16px; padding: 34px 30px; margin-bottom: 26px; box-shadow: 0 6px 22px rgba(17, 24, 39, 0.07); border: 1px solid #e3e8f5;">
+      <h2>⬇️ Download and Setup</h2>
+      <p>
+        Downloading is the only manual step you have to perform before using flowpilot. Visit this link to download the application.
+      </p>
+
+      <p style="text-align: center; margin: 26px 0 20px 0;">
+        <a href="https://github.com/Tonyfi7584/flowpilot/releases"
+           style="display: inline-block; background: #059669; color: #ffffff; text-decoration: none; font-weight: 700; font-size: 1.08rem; padding: 16px 34px; border-radius: 12px; box-shadow: 0 8px 22px rgba(5, 150, 105, 0.28);">
+          Go to the flowpilot releases page
+        </a>
+      </p>
+
+      <p style="font-size: 0.95rem; color: #4b5563;">
+        Direct address if you prefer to type or copy it:
+        <br>
+        <code style="word-break: break-all; display: inline-block; margin-top: 8px;">https://github.com/Tonyfi7584/flowpilot/releases</code>
+      </p>
+    </section>
+
+    <section style="background: #ffffff; border-radius: 16px; padding: 34px 30px; margin-bottom: 26px; box-shadow: 0 6px 22px rgba(17, 24, 39, 0.07);">
+      <h2>💻 What Your Computer Needs</h2>
+      <ul>
+        <li><strong>Operating system:</strong> Windows 10 or Windows 11, 64-bit.</li>
+        <li><strong>Memory:</strong> 4 GB of RAM minimum, 8 GB recommended if you plan to run many workflows at once.</li>
+        <li><strong>Disk space:</strong> roughly 500 MB free for the application and its local data.</li>
+        <li><strong>Network:</strong> an internet connection whenever a workflow needs to reach an outside service. Workflows that only touch local files can run offline.</li>
+        <li><strong>Browser:</strong> a modern browser such as Edge, Chrome, or Firefox for the visual editor.</li>
+      </ul>
+      <p style="margin-bottom: 0;">
+        If your machine is older than these numbers, flowpilot will still open, but large workflows may feel slow or run out of memory.
+      </p>
+    </section>
+
+    <section style="background: #ffffff; border-radius: 16px; padding: 34px 30px; margin-bottom: 26px; box-shadow: 0 6px 22px rgba(17, 24, 39, 0.07);">
+      <h2>🛠️ If Something Goes Wrong</h2>
+
+      <h3>The download won't start</h3>
+      <p>
+        Refresh the release page and try again. Some networks block large file downloads; switching to a different connection or turning off your browser extensions usually resolves it.
+      </p>
+
+      <h3>Windows warns about the file</h3>
+      <p>
+        This is normal for open-source software that fewer people have downloaded. Click <em>More info</em>, confirm the name, and choose <em>Run anyway</em>.
+      </p>
+
+      <h3>The editor page looks empty</h3>
+      <p>
+        Close the flowpilot window completely, then open it again from the Start menu. If it still looks blank, do a hard refresh in your browser by pressing <code>Ctrl</code> and <code>F5</code> together.
+      </p>
+
+      <h3>A workflow stops partway through</h3>
+      <p>
+        Open the workflow's run history. Each step is listed with its result, so you can see which one failed and read the message it returned. Fix that step — often it is a broken connection or an expired login — and run the workflow again.
+      </p>
+
+      <h3>You cannot remember the dashboard address</h3>
+      <p>
+        Open the flowpilot window; the address is printed plainly inside it. Copy that text into your browser's address bar.
+      </p>
+    </section>
+
+    <section style="background: #ffffff; border-radius: 16px; padding: 34px 30px; margin-bottom: 26px; box-shadow: 0 6px 22px rgba(17, 24, 39, 0.07);">
+      <h2>❓ Frequently Asked Questions</h2>
+
+      <h3>Is flowpilot really free?</h3>
+      <p>
+        Yes. It is open source and self-hosted. You run it on your own machine and there is no fee or task limit.
+      </p>
+
+      <h3>Do I need to know how to program?</h3>
+      <p>
+        No. The visual editor is designed for people who have never written code. If you later want to add a custom step, that option is there, but it is never required.
+      </p>
+
+      <h3>Where does my data go?</h3>
+      <p>
+        It stays on your computer. flowpilot only contacts an outside service when a workflow you built explicitly calls that service.
+      </p>
+
+      <h3>Can I run it on more than one workflow at a time?</h3>
+      <p>
+        Yes. Multiple workflows can run side by side, and each one keeps its own independent history and pause or resume state.
+      </p>
+
+      <h3>What if my computer restarts while a workflow is running?</h3>
+      <p>
+        When flowpilot starts again, unfinished workflows pick up from their last completed step. That is the durable execution capability in action.
+      </p>
+
+      <h3>Can I move my workflows to another machine?</h3>
+      <p>
+        Yes. Workflow definitions can be exported and imported, so you can back them up or copy them elsewhere.
+      </p>
+    </section>
+
+    <section style="background: #1f2937; color: #e5e7eb; border-radius: 16px; padding: 34px 30px; margin-bottom: 0; box-shadow: 0 6px 22px rgba(17, 24, 39, 0.14);">
+      <h2 style="color: #ffffff;">📦 Ready When You Are</h2>
+      <p style="color: #cfd6e4;">
+        You have everything you need to begin. Visit this link to download the application, follow the numbered steps above, and build your first automation in a few minutes.
+      </p>
+      <p style="text-align: center; margin: 24px 0 6px 0;">
+        <a href="https://github.com/Tonyfi7584/flowpilot/releases"
+           style="display: inline-block; background: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%); color: #ffffff; text-decoration: none; font-weight: 700; font-size: 1.08rem; padding: 16px 34px; border-radius: 12px; box-shadow: 0 8px 22px rgba(239, 68, 68, 0.32);">
+          ⬇️ Get the latest flowpilot release
+        </a>
+      </p>
+      <p style="text-align: center; font-size: 0.9rem; color: #9ca3af; margin-bottom: 0;">
+        Open source · Self-hosted · Built for Windows users who just want their busywork handled
+      </p>
+    </section>
+
+  </main>
 </div>
-<section class="in free" aria-label="Free Android apps">
-<div class="w"><p class="tag">Free for Android</p>
-<div class="slides">
-<div class="on"><h2>Weather, hour by hour</h2><p>Yubao shows the next 48 hours, with radar and highway cameras. No account and no ads.</p><p class="soon">Coming soon</p><a class="go" href="/apps/yubao/">More about Yubao</a></div>
-<div><h2>Where the plows are</h2><p>Xueli maps Nova Scotia’s provincial plows, and the roads they cleared in the last 90 minutes. Not an official app.</p><p class="soon">Coming soon</p><a class="go" href="/apps/xueli/">More about Xueli</a></div>
-</div>
-<div class="ctl"><button type="button" class="dot" aria-label="Show Yubao" aria-pressed="true"><i></i></button><button type="button" class="dot" aria-label="Show Xueli" aria-pressed="false"><i></i></button><button type="button" id="pause">Pause</button></div></div>
-<div class="shots"><img class="on" src="/img/yubao-1.webp" width="640" height="1422" alt="Yubao’s hourly forecast for Halifax"><img src="/img/xueli-1.webp" width="640" height="1422" alt="Xueli’s map around Halifax at night"></div>
-</section>
-<svg class="hill near" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--land)" d="M0 60C190 80 330 200 500 200 670 200 800 85 1000 30V300H0Z"/></svg>
-</header>
-<main class="in">
-<h2>Ready now</h2>
-<div class="now">
-<article><div class="pic tall"><img src="/img/mingyan-dark.webp" width="640" height="1422" alt="Mingyan showing a quote from Emerson above the horizon"></div>
-<h3>A quote, and four quiet minutes</h3><p class="zh">Mingyan <span lang="zh-Hans">明言</span></p>
-<p>One good quote and a short reflection. Watch the sun cross the sky, then get on with your day.</p><p class="d">Free on the web</p>
-<div class="act"><a class="go" href="/mingyan/">Read one now</a><a class="more" href="/apps/mingyan/" aria-label="More about Mingyan">More</a></div></article>
-<article><div class="pic wide"><img src="/img/tuisong-wide.webp" width="1600" height="1000" alt="A Tuisong level with lasers, crates and SPITE the robot"></div>
-<h3>A puzzle that pushes back</h3><p class="zh">Tuisong <span lang="zh-Hans">推送</span></p>
-<p>Push the crates into place. A robot named SPITE shoves them out again.</p><p class="d">Nine levels and a daily puzzle, free on the web</p>
-<div class="act"><a class="go" href="/tuisong/">Play now</a><a class="more" href="/apps/tuisong/" aria-label="More about Tuisong">More</a></div></article>
-</div>
-<h2 id="works">In the works</h2>
-<ul class="list">
-<li><div><h3>Weather forecast</h3><p class="zh">Yubao <span lang="zh-Hans">预报</span></p></div><p class="l">The next 48 hours, with radar and highway cameras.</p><p class="d">Free, Android</p><a class="more" href="/apps/yubao/" aria-label="More about Yubao">More</a></li>
-<li><div><h3>Snow plow tracker</h3><p class="zh">Xueli <span lang="zh-Hans">雪犁</span></p></div><p class="l">Nova Scotia’s provincial plows on one map.</p><p class="d">Free, Android</p><a class="more" href="/apps/xueli/" aria-label="More about Xueli">More</a></li>
-<li><div><h3>Audiobook player</h3><p class="zh">Tingshu <span lang="zh-Hans">听书</span></p></div><p class="l">Plays the books you already own, and remembers your place in each one.</p><p class="d">Android</p><a class="more" href="/apps/tingshu/" aria-label="More about Tingshu">More</a></li>
-<li><div><h3>Recipes and groceries</h3><p class="zh">Caipu <span lang="zh-Hans">菜谱</span></p></div><p class="l">Tick what’s in your pantry. See what you can cook tonight.</p><p class="d">Android</p><a class="more" href="/apps/caipu/" aria-label="More about Caipu">More</a></li>
-<li><div><h3>A cat for your screen</h3><p class="zh">Miaomiao <span lang="zh-Hans">喵喵</span></p></div><p class="l">Chases your mouse, then falls asleep. Never once useful.</p><p class="d">Mac, Windows</p><a class="more" href="/apps/miaomiao/" aria-label="More about Miaomiao">More</a></li>
-<li><div><h3>Snow for your screen</h3><p class="zh">Chuxue <span lang="zh-Hans">初雪</span></p></div><p class="l">Settles on your windows until a small plow clears it.</p><p class="d">Mac, Windows</p><a class="more" href="/apps/chuxue/" aria-label="More about Chuxue">More</a></li>
-<li><div><h3>Market momentum</h3><p class="zh">Baima <span lang="zh-Hans">白马</span></p></div><p class="l">Ranks the market once a day. Most days, it tells you to do nothing.</p><p class="d">Mac</p><a class="more" href="/apps/baima/" aria-label="More about Baima">More</a></li>
-</ul>
-</main>
-<footer><div class="in"><div><p>Made by Chris Vallis. <span lang="zh-Hans">小山谷</span> means small mountain valley.</p><nav aria-label="Site"><a href="mailto:info@smallvalleysoftware.com">Contact</a><a href="/privacy/">Privacy</a></nav></div></div></footer>
-<canvas id="snow" aria-hidden="true"></canvas><div id="cat" aria-hidden="true" hidden></div>
-<script src="/js/toys.js"></script>
-<script src="/js/home.js"></script>
+
 </body>
 </html>
