@@ -1,0 +1,6 @@
+{
+  // Cloudflare: serves the home page. Mingyan and Tuisong are their own projects, on /mingyan and /tuisong
+  "name": "smallvalleysoftware",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." }
+}
