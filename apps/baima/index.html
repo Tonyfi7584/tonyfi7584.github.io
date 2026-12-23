@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baima: Market momentum | Small Valley Software</title>
+<meta name="description" content="A white horse for a patient plan. It ranks the market once a day, and most mornings tells you there is nothing to do.">
+<meta property="og:title" content="Baima: Market momentum">
+<meta property="og:description" content="A white horse for a patient plan. It ranks the market once a day, and most mornings tells you there is nothing to do.">
+<meta property="og:image" content="https://smallvalleysoftware.com/img/og.png">
+<meta property="og:url" content="https://smallvalleysoftware.com/apps/baima/">
+<meta name="theme-color" content="#a9b7c4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11161c" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/icon.svg">
+<style>
+@font-face{font-family:"Cormorant";font-weight:600;font-display:swap;src:url(/fonts/cormorant-600.woff2) format("woff2")}@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(/fonts/alegreya-400.woff2) format("woff2")}@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(/fonts/alegreya-700.woff2) format("woff2")}@font-face{font-family:"SVS Han";font-weight:500;font-display:swap;src:url(/fonts/han-500.woff2) format("woff2")}
+:root{color-scheme:light dark;--sky:light-dark(#a9b7c4,#11161c);--sky2:light-dark(#e4e8ea,#33414f);--ink:light-dark(#1a232c,#e8edf1);--ink2:light-dark(#26323d,#c3cdd5);--far:light-dark(#8797a5,#1d2731);--land:light-dark(#0a0d10,#07090b);--panel:#141a20;--foam:#e8edf1;--dim:#a3b0bb;--sun:light-dark(#f4b73b,#f3d08a);--hot:light-dark(#1a232c,#f3d08a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;position:relative;overflow-x:clip;background:var(--land);color:var(--foam);font:400 20px/1.5 "Alegreya Sans",system-ui,sans-serif}
+a{color:inherit}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+
+.sky{position:relative;overflow:hidden;background:linear-gradient(var(--sky),var(--sky2) 88%);color:var(--ink)}
+.in{max-width:1088px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:Cormorant,Georgia,serif;font-weight:600;margin:0;text-wrap:balance}
+[lang=zh-Hans]{font-family:"SVS Han","Songti SC","Noto Serif SC",serif;font-weight:500}
+.hill{position:absolute;left:0;bottom:-1px;width:100%;display:block;pointer-events:none}
+.far{height:330px;transition:transform 1.4s cubic-bezier(.2,.7,.2,1);transform-origin:50% 100%}.up .far{transform:scaleY(1.45)}
+.near{height:130px}
+.go{display:inline-block;padding:11px 24px;border-radius:99px;background:var(--sun);color:#1a1206;font:700 20px/1.4 "Alegreya Sans",system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer}
+@media(hover:hover){.go:hover{background:#ffd97f}}
+.more{padding:10px 0;text-underline-offset:5px}
+@media(hover:hover){.more:hover,footer a:hover{color:var(--sun)}}
+.d{color:var(--dim)}
+footer{margin-top:96px;padding-bottom:44px;font-size:18px;color:var(--dim)}
+footer .in>div{border-top:1px solid #ffffff24;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;align-items:center}
+footer p{margin:0}footer a{display:inline-block;padding:8px 0;text-underline-offset:5px}footer nav{display:flex;gap:28px}
+#cat[hidden]{display:none}
+#cat{position:absolute;left:0;top:0;width:32px;height:32px;margin:0;z-index:5;pointer-events:none;image-rendering:pixelated;background:url(/img/neko.png) -160px 0/1024px 32px no-repeat;transform-origin:50% 100%}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+
+.home{display:inline-block;margin-top:24px;padding:8px 0;text-decoration:none}.home [lang]{margin-right:10px}
+.top{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px;margin-top:44px}
+.t{flex:1 1 320px;max-width:460px;padding-bottom:40px}
+.t .h{font-size:46px;line-height:1.3;color:var(--hot)}
+h1{font-size:clamp(50px,6vw,72px);line-height:1;margin-top:4px}
+.what{margin:10px 0 0;font-size:24px;font-weight:700}
+.t p{margin:18px 0 0}.t .what{margin-top:10px}.t .st{font-weight:700;color:var(--hot);margin-top:22px}.t .nt{margin-top:4px;color:var(--ink2)}
+.t .go{margin-top:22px}
+.ph{flex:0 1 540px;display:flex;gap:24px;justify-content:center;margin:0 auto -60px;align-items:flex-start}
+.ph img{width:calc(50% - 12px);max-width:258px;height:auto;border-radius:clamp(16px,3vw,28px);border:1px solid #ffffff40}.ph img+img{margin-top:44px}
+.scr{flex:1 1 320px;max-width:560px;position:relative;padding-bottom:150px;align-self:center}
+.scr img,.scr canvas{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #ffffff2e;background:#22303b}
+.scr .pk{position:absolute;right:-1%;bottom:104px;width:23%;border-radius:clamp(8px,1.6vw,16px);border-color:#ffffff40}
+@media(min-width:820px){.t{padding-bottom:120px}}
+main{padding-top:64px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:36px 48px}
+h2{font-size:32px;line-height:1.15}.f p{margin:10px 0 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px;margin-bottom:72px}
+.two section{background:var(--panel);border-radius:14px;padding:30px}.two p{margin:6px 0 0}.two .zh{color:var(--sun);font-weight:700;margin-bottom:16px}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:36px 32px;margin-top:80px}
+.pics.one{max-width:560px}
+figure{margin:0}figure img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid #ffffff2e}figcaption{margin-top:12px;color:var(--dim)}
+.fine{margin:56px 0 0;color:var(--dim);max-width:60ch}
+</style>
+</head>
+<body>
+<header class="sky"><div class="in">
+<a class="home" href="/"><span lang="zh-Hans">小山谷</span>Small Valley Software</a>
+<div class="top"><div class="t"><div class="h" lang="zh-Hans">白马</div><h1>Baima</h1><p class="what">Market momentum</p>
+<p>A white horse for a patient plan. It ranks the market once a day, and most mornings tells you there is nothing to do.</p><p class="st">For Mac. Still in the stable.</p><p class="nt">Not investment advice.</p></div>
+<div class="scr"><img src="/img/baima.webp" width="1800" height="1125" alt="Baima’s terminal: today’s action, market health, holdings and a wall of charts"></div></div></div>
+<svg class="hill" style="height:110px" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--land)" d="M0 60C190 80 330 200 500 200 670 200 800 85 1000 30V300H0Z"/></svg></header>
+<main class="in">
+<div class="f">
+<section><h2>One ranking a day</h2><p>Steady climbers go to the top. Jumpy ones don’t.</p></section>
+<section><h2>Eight small slices</h2><p>One comes due each Wednesday. The other seven are left alone.</p></section>
+<section><h2>It can sit out</h2><p>When most of the market is falling, the next slice waits in cash.</p></section>
+</div>
+<p class="fine">Shown with invented companies and made-up prices.</p>
+</main>
+<footer><div class="in"><div><a href="/">All apps</a><a href="/apps/yubao/">Next: Yubao, weather forecast</a></div></div></footer>
+</body>
+</html>

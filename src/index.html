@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Small Valley Software</title>
-<meta name="description" content="Small, quiet apps by Chris Vallis. Quotes, puzzles, audiobooks, weather, recipes, a cat for your screen and the first snow.">
+<meta name="description" content="Software, thoughtfully made. Small apps by Chris Vallis: weather, plows, quotes, a crate puzzle, audiobooks, recipes and a cat for your screen.">
 <meta property="og:title" content="Small Valley Software">
-<meta property="og:description" content="Small, quiet apps by Chris Vallis.">
+<meta property="og:description" content="Software, thoughtfully made.">
 <meta property="og:image" content="https://smallvalleysoftware.com/img/og.png">
 <meta property="og:url" content="https://smallvalleysoftware.com/">
 <meta name="theme-color" content="#a9b7c4" media="(prefers-color-scheme: light)">
@@ -15,267 +15,96 @@
 <style>
 /*FONTS*/
 /*BASE*/
-.sky{position:relative;overflow:hidden;height:clamp(470px,84svh,760px);background:linear-gradient(var(--sky),var(--sky2) 80%,var(--sky2) 97%,var(--land) 97%);color:var(--ink);text-align:center;padding:clamp(56px,11svh,110px) 20px 0}
-h1{margin:0;font:600 clamp(26px,4vw,38px)/1.2 Cormorant,Georgia,serif}
-.han{display:block;font:500 clamp(76px,17vw,148px)/1.15 "SVS Han","Songti SC","Noto Serif SC",serif;letter-spacing:.06em;margin-right:-.06em}
+/*SITE*/
+.sky{padding-top:52px}
+.name{position:relative;text-align:center;pointer-events:none;z-index:1}.name button{pointer-events:auto!important}
+.han{display:block;font-size:clamp(68px,8vw,100px);line-height:1.15;letter-spacing:.06em;margin-right:-.06em}
 .han button{all:unset;cursor:pointer;display:inline-block;transition:transform .9s cubic-bezier(.2,.7,.2,1);transform-origin:50% 90%;-webkit-tap-highlight-color:transparent}
-.han button:focus-visible{outline:3px solid var(--ink);outline-offset:0;border-radius:6px}
-.hill,#sun{position:absolute;left:0;right:0;bottom:-2px;width:100%}
-.hill{height:46%;display:block;transition:transform 1.4s cubic-bezier(.2,.7,.2,1);transform-origin:50% 100%}
-.up .hill{transform:scaleY(1.45)}
-#sun{left:50%;right:auto;bottom:7%;width:92px;height:92px;margin-left:-46px;border-radius:50%;background:var(--sun);border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-main{background:linear-gradient(var(--land),var(--deep) 40%);padding:28px 24px 0;overflow:hidden}
-.lead{margin:0 auto;max-width:26ch;font:600 clamp(27px,4.4vw,40px)/1.2 Cormorant,Georgia,serif;text-align:center;text-wrap:balance}
-section{max-width:1080px;margin:0 auto;padding:clamp(72px,12vw,132px) 0 0;display:grid;gap:36px clamp(32px,6vw,84px);align-items:center}
-.t{max-width:440px}
-h2{margin:0;font:600 clamp(40px,6vw,58px)/1.05 Cormorant,Georgia,serif}
-.c{display:block;margin:0 0 10px;font:500 26px/1.4 "SVS Han","Songti SC","Noto Serif SC",serif;color:var(--sun)}
-.s{margin:8px 0 18px;font-weight:700}
-.t p{margin:0 0 16px;text-wrap:pretty}
-.m{color:var(--dim);font-size:17px}
-.go{display:inline-block;margin:8px 0 18px;padding:11px 22px;border-radius:99px;background:var(--sun);color:#1a1206;font:700 18px/1.3 "Alegreya Sans",system-ui,sans-serif;border:0;cursor:pointer}
-@media(hover:hover){.go:hover{background:#ffd06a}}
-.ph{display:flex;justify-content:center;align-items:flex-start;gap:clamp(12px,2.4vw,26px)}
-.ph img,.ph picture{display:block}
-.ph>img{width:calc(50% - 12px);max-width:258px;height:auto;border-radius:clamp(16px,3vw,28px);border:1px solid #ffffff2e}
-.more{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));order:3;gap:24px clamp(16px,3vw,32px)}
-.more figure{margin:0}.more img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:1px solid #ffffff2e}
-.more figcaption{margin-top:10px;color:var(--dim);font-size:17px}
-.more.one{grid-template-columns:minmax(0,520px);justify-content:center}
-.big{grid-column:1/-1}.big img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid #ffffff2e}.big p{margin:12px 0 0}
-.game{position:relative;padding:0 0 9% 0}
-.game img{display:block;height:auto}
-.game img:first-child{width:100%;border-radius:10px;border:1px solid #ffffff2e}
-.game img:last-child{position:absolute;right:-1%;bottom:0;width:23%;border-radius:clamp(8px,1.6vw,18px);border:1px solid #ffffff40}
-.desk canvas{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #ffffff2e;background:#22303b}
-.horse{display:block;text-align:center}
-.horse .big{margin-top:40px}
-.horse .t{margin:0 auto}
-.horse .c{font-size:clamp(64px,11vw,104px);line-height:1.2;color:var(--foam)}
-footer{max-width:1080px;margin:clamp(88px,14vw,150px) auto 0;border-top:1px solid #ffffff24;padding:26px 0 44px;color:var(--dim);font-size:17px;display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between}
-footer p{margin:0}
-footer a{text-decoration:underline;text-underline-offset:4px}
-#cat[hidden]{display:none}
-#cat{position:absolute;left:0;top:0;width:32px;height:32px;margin:0;z-index:5;pointer-events:none;image-rendering:pixelated;background:url(img/neko.png) -160px 0/1024px 32px no-repeat;transform-origin:50% 100%}
-#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
-.echo{position:absolute;pointer-events:none;font:500 clamp(76px,17vw,148px)/1.15 "SVS Han",serif}
-@media(max-width:600px){.hill{height:32%}#sun{width:76px;height:76px;margin-left:-38px;bottom:5%}}
-@media(min-width:820px){
- section{grid-template-columns:1fr 1fr}
- .wide{grid-template-columns:8fr 5fr}
- .wide.r{grid-template-columns:5fr 8fr}
- .flip .t{order:2;justify-self:end}
-}
-@media(prefers-reduced-motion:no-preference){#sun{animation:set 5s cubic-bezier(.2,.6,.2,1) both}@keyframes set{from{transform:translateY(-90px)}}
-.echo{animation:echo 2.2s ease-out both}@keyframes echo{from{opacity:.55}to{opacity:0;transform:translateY(150px) scale(.35)}}}
-@media(prefers-reduced-motion:reduce){.han button,.hill{transition:none}.echo{display:none}}
+.han button:focus-visible{outline:3px solid var(--ink);border-radius:6px}
+.name h1{font-size:30px;line-height:1.2}
+#title{all:unset;padding:6px 12px;-webkit-tap-highlight-color:transparent}#title:focus-visible{outline:3px solid var(--ink);border-radius:6px}
+.name p{margin:2px 0 0;color:var(--ink2)}
+#sun{position:absolute;left:50%;bottom:62px;width:84px;height:84px;margin-left:-42px;border-radius:50%;background:var(--sun);border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.free{position:relative;display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px 40px;margin-top:36px;pointer-events:none}
+.free .w{flex:1 1 320px;max-width:460px;padding-top:36px}.free .w>*{pointer-events:auto}
+.free .tag{margin:0 0 12px;font-weight:700;color:var(--hot)}
+.free h2{font-size:clamp(42px,5vw,60px);line-height:1.05}
+.slides,.shots{display:grid}.slides>*,.shots>*{grid-area:1/1;transition:opacity .5s,visibility .5s}
+.slides>:not(.on),.shots>:not(.on){opacity:0;visibility:hidden}
+.slides p{margin:16px 0 0}.slides .soon{margin:6px 0 18px;color:var(--ink2)}
+.ctl{display:flex;align-items:center;gap:2px;margin:12px 0 0 -14px;width:max-content}
+.ctl button{all:unset;box-sizing:border-box;min-width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+.ctl button:focus-visible{outline:3px solid var(--ink);border-radius:8px}
+.ctl i{width:13px;height:13px;border-radius:50%;border:2px solid var(--hot)}.ctl [aria-pressed=true] i{background:var(--hot)}
+#pause{padding:0 12px;font-size:18px}
+.shots{flex:0 1 300px;height:660px;margin:0 auto -40px;align-items:start}
+.shots img{display:block;width:100%;height:auto;border-radius:30px;border:1px solid #ffffff40}
+main{padding-top:84px}
+main h2{font-size:40px;line-height:1.1}
+.now{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:56px 48px;margin-top:30px}
+.pic{display:block;height:300px;overflow:hidden;border-radius:14px;background:#1d2731}
+.pic img{display:block}.pic.wide img{width:100%;height:100%;object-fit:cover}
+.pic.tall{padding-top:32px}.pic.tall img{width:270px;height:auto;margin:0 auto;border-radius:28px;border:1px solid #ffffff40}
+.now h3{font-size:34px;line-height:1.1;margin-top:22px}
+.zh{margin:6px 0 0;color:var(--sun)}.now p{margin:12px 0 0}.now .zh{margin-top:6px}.now .d{margin-top:8px}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:18px}
+#works{margin-top:100px}
+.list{list-style:none;margin:18px 0 0;padding:0}
+.list li{display:grid;grid-template-columns:270px 1fr 130px auto;gap:0 28px;align-items:center;padding:20px 0;border-top:1px solid #ffffff24}
+.list h3{font:700 21px/1.3 "Alegreya Sans",system-ui,sans-serif}.list p{margin:0}.list .zh{margin-top:2px}
+@media(max-width:760px){.list li{grid-template-columns:1fr auto;gap:4px 20px}.list li>div,.list li>.l{grid-column:1/-1}}
+.echo{position:absolute;pointer-events:none;line-height:1.15;font-size:clamp(68px,8vw,100px)}
+#goat{position:absolute;left:-100px;bottom:0;width:84px;height:70px;margin-left:-42px;transform-origin:50% 100%;pointer-events:none}
+#goat[hidden],#meh[hidden]{display:none}#goat svg{display:block;overflow:visible}
+#meh{position:absolute;left:50%;bottom:82px;margin:0;transform:translateX(-50%);white-space:nowrap;padding:2px 14px;border-radius:99px;background:#f3ecdd;color:#1a1206;font-weight:700}
+@media(max-width:759px){#goat{z-index:2}}
+.lg{transform-box:fill-box;transform-origin:50% 0}
+.walk .a{animation:step .5s ease-in-out infinite alternate}.walk .b{animation:step .5s ease-in-out infinite alternate-reverse}
+@keyframes step{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+@media(prefers-reduced-motion:no-preference){.echo{animation:echo 2.2s ease-out both}@keyframes echo{from{opacity:.55}to{opacity:0;transform:translateY(150px) scale(.35)}}}
+@media(prefers-reduced-motion:reduce){.han button,.far,.slides>*,.shots>*{transition:none}.echo{display:none}.walk .lg{animation:none}}
 </style>
 </head>
 <body>
 <header class="sky" id="sky">
-<h1><span class="han" lang="zh-Hans"><button type="button" id="xiao" aria-label="小, small">小</button><button type="button" id="shan" aria-label="山, mountain">山</button><button type="button" id="gu" aria-label="谷, valley">谷</button></span>Small Valley Software</h1>
-<svg class="hill" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--far)" d="M0 60C180 75 340 212 500 212 660 212 830 60 1000 30V300H0Z"/></svg>
+<svg class="hill far" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--far)" d="M0 60C180 75 340 212 500 212 660 212 830 60 1000 30V300H0Z"/></svg>
 <button id="sun" type="button" aria-label="The sun"></button>
-<svg class="hill" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true" style="pointer-events:none"><path fill="var(--land)" d="M0 130C190 140 330 236 500 236 670 236 800 145 1000 105V300H0Z"/></svg>
+<div id="goat" hidden aria-hidden="true"><svg viewBox="0 0 84 70" width="84" height="70"><g stroke="#cfc6b4" stroke-width="5" stroke-linecap="round"><path class="lg b" d="M25 44V65"/><path class="lg a" d="M52 44V65"/></g><g stroke="#f3ecdd" stroke-width="5" stroke-linecap="round"><path class="lg a" d="M31 44V66"/><path class="lg b" d="M58 44V66"/></g><path d="M17 31L9 22" stroke="#f3ecdd" stroke-width="6" stroke-linecap="round"/><path fill="#f3ecdd" d="M16 38C14 27 24 25 34 26 44 27 50 25 55 17L60 9 73 14C74 22 68 28 65 36 63 46 57 49 48 49 40 52 32 52 26 49 19 49 17 45 16 38Z"/><path fill="#f3ecdd" d="M57 8C61 3 68 4 72 8L82 17C84 20 81 23 77 22L63 20Z"/><path fill="none" stroke="#8d8069" stroke-width="4" stroke-linecap="round" d="M64 6C61-3 54-6 47-4"/><path fill="#cfc6b4" d="M60 9L49 11C51 16 57 16 62 13ZM72 22L77 23 74 33Z"/><circle cx="70" cy="11" r="1.8" fill="#1a1206"/></svg><p id="meh" hidden>Meh-eh-eh-eh</p></div>
+<div class="name">
+<h1><span class="han" lang="zh-Hans"><button type="button" id="xiao" aria-label="小, small">小</button><button type="button" id="shan" aria-label="山, mountain">山</button><button type="button" id="gu" aria-label="谷, valley">谷</button></span><button type="button" id="title">Small Valley Software</button></h1>
+<p>Software, thoughtfully made.</p>
+</div>
+<section class="in free" aria-label="Free Android apps">
+<div class="w"><p class="tag">Free for Android</p>
+<div class="slides">
+<div class="on"><h2>Weather, hour by hour</h2><p>Yubao shows the next 48 hours, with radar and highway cameras. No account and no ads.</p><p class="soon">Coming soon</p><a class="go" href="/apps/yubao/">More about Yubao</a></div>
+<div><h2>Where the plows are</h2><p>Xueli maps Nova Scotia’s provincial plows, and the roads they cleared in the last 90 minutes. Not an official app.</p><p class="soon">Coming soon</p><a class="go" href="/apps/xueli/">More about Xueli</a></div>
+</div>
+<div class="ctl"><button type="button" class="dot" aria-label="Show Yubao" aria-pressed="true"><i></i></button><button type="button" class="dot" aria-label="Show Xueli" aria-pressed="false"><i></i></button><button type="button" id="pause">Pause</button></div></div>
+<div class="shots"><img class="on" src="/img/yubao-1.webp" width="640" height="1422" alt="Yubao’s hourly forecast for Halifax"><img src="/img/xueli-1.webp" width="640" height="1422" alt="Xueli’s map around Halifax at night"></div>
+</section>
+<svg class="hill near" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path fill="var(--land)" d="M0 60C190 80 330 200 500 200 670 200 800 85 1000 30V300H0Z"/></svg>
 </header>
-<main>
-<p class="lead">Small apps, made slowly. Some are quiet. One has a robot that pushes back.</p>
-
-<section id="mingyan">
-<div class="t"><span class="c" lang="zh-Hans">明言</span><h2>Mingyan</h2><p class="s">Daily Wisdom</p>
-<p>One quote above the horizon. A short reflection below it. Then the sun takes four minutes to cross the sky, and that is all that happens.</p>
-<p>Marcus Aurelius, Seneca, Thoreau, the Buddha and friends. 406 quotes, no account, no feed.</p>
-<a class="go" href="/mingyan/">Sit with one now</a>
-<p class="m">On the web today. The Android app adds one quote each morning, and is on its way to Google Play.</p></div>
-<div class="ph"><img src="img/mingyan-light.webp" width="640" height="1422" alt="Mingyan by day: a quote from Marcus Aurelius over a yellow sun on the horizon"><img src="img/mingyan-dark.webp" width="640" height="1422" alt="Mingyan by night: a quote from Emerson over a pale moon"></div>
-</section>
-
-<section id="tuisong" class="wide flip">
-<div class="t"><span class="c" lang="zh-Hans">推送</span><h2>Tuisong</h2><p class="s">Crate Puzzle</p>
-<p>You push the crates. SPITE, a small robot with a large personality, pushes them back.</p>
-<p>Nine levels to play here, plus a new puzzle every day. The Android app will have all 53, with lasers, ice and a second robot.</p>
-<a class="go" href="/tuisong/">Play in your browser</a>
-<p class="m">Free on the web. Android is on its way to Google Play.</p></div>
-<div class="game"><img src="img/tuisong-wide.webp" width="1600" height="1000" alt="Tuisong level 43, Security clearance: two lasers, four crates, one button and SPITE the robot"><img src="img/tuisong-phone.webp" width="640" height="1385" alt="Tuisong on a phone, drawn as a handheld console" loading="lazy"></div>
-</section>
-
-<section id="tingshu">
-<div class="t"><span class="c" lang="zh-Hans">听书</span><h2>Tingshu</h2><p class="s">Audiobook Player</p>
-<p>Point it at a folder of audiobooks and press play. It remembers your place in every one.</p>
-<p>Chapters, a sleep timer that fades out, Android Auto, casting to your speakers. No shop, no account, no ads.</p>
-<p class="m">For Android. On its way to Google Play.</p></div>
-<div class="ph"><img src="img/tingshu-1.webp" width="640" height="1422" alt="Tingshu's library of audiobooks" loading="lazy"><img src="img/tingshu-2.webp" width="640" height="1422" alt="Tingshu playing Walden" loading="lazy"></div>
-<div class="more"><figure><img src="img/tingshu-widgets.webp" width="1080" height="810" loading="lazy" alt="Two Tingshu widgets, one with a large cover"><figcaption>On your home screen</figcaption></figure><figure><img src="img/tingshu-car.webp" width="1080" height="810" loading="lazy" alt="Tingshu on a car screen, listing audiobooks with their covers"><figcaption>In the car</figcaption></figure></div>
-</section>
-
-<section id="yubao" class="flip">
-<div class="t"><span class="c" lang="zh-Hans">预报</span><h2>Yubao</h2><p class="s">Weather Forecast</p>
-<p>The next two days, hour by hour. What it is, what it feels like, and when the rain starts.</p>
-<p>Radar with the wind drawn over it. No account, no ads, no stories about the weather.</p>
-<p class="m">Free, for Android. In the works.</p></div>
-<div class="ph"><img src="img/yubao-1.webp" width="640" height="1422" alt="Yubao's forecast on a clear, cold night" loading="lazy"><img src="img/yubao-2.webp" width="640" height="1422" alt="Yubao's forecast in light mode" loading="lazy"></div>
-<div class="more"><figure><img src="img/yubao-widgets.webp" width="1080" height="810" loading="lazy" alt="Two Yubao widgets showing minus five and clear"><figcaption>On your home screen</figcaption></figure><figure><img src="img/yubao-car.webp" width="1080" height="810" loading="lazy" alt="Yubao on a car screen, with the forecast by the hour"><figcaption>In the car</figcaption></figure></div>
-</section>
-
-<section id="caipu">
-<div class="t"><span class="c" lang="zh-Hans">菜谱</span><h2>Caipu</h2><p class="s">Recipes and Groceries</p>
-<p>Tick what is in the pantry. Caipu shows what you can cook tonight, and how few things you would have to buy for the rest.</p>
-<p>Then it writes the list. Shake the phone when you cannot decide.</p>
-<p class="m">For Android. In the works.</p></div>
-<div class="ph"><img src="img/caipu-1.webp" width="640" height="1422" alt="Recipes sorted by how many items you would need to buy" loading="lazy"><img src="img/caipu-2.webp" width="640" height="1422" alt="A salmon recipe with its ingredients" loading="lazy"></div>
-<div class="more one"><figure><img src="img/caipu-widgets.webp" width="1080" height="810" loading="lazy" alt="Two Caipu widgets suggesting a recipe"><figcaption>On your home screen</figcaption></figure></div>
-</section>
-
-<section id="xueli">
-<div class="t"><span class="c" lang="zh-Hans">雪犁</span><h2>Xueli</h2><p class="s">Plow Tracker</p>
-<p>Every provincial snow plow in Nova Scotia, on one map, with the roads they have cleared in the last hour and a half.</p>
-<p>For the morning when you have to decide between the boots and going back to bed.</p>
-<p class="m">Free, for Android. In the works. Shown here on a quiet night, with no plows out. Not an official app, and not connected with the province.</p></div>
-<div class="ph"><img src="img/xueli-1.webp" width="640" height="1422" alt="Xueli's map around Halifax at night" loading="lazy"><img src="img/xueli-2.webp" width="640" height="1422" alt="Xueli's map in light mode" loading="lazy"></div>
-</section>
-
-<section id="miaomiao" class="wide flip">
-<div class="t"><span class="c" lang="zh-Hans">喵喵</span><h2>Miaomiao</h2><p class="s">A Cat for Your Screen</p>
-<p>It chases your mouse. It washes, yawns and falls asleep. It has done this on computer screens for over thirty years and has never once been useful.</p>
-<button class="go" type="button" id="catb">Let the cat out</button>
-<p class="m">For Mac and Windows. Coming soon.</p></div>
-<div class="desk"><canvas id="cats" width="1280" height="800" aria-label="A small desktop with a cat chasing the mouse pointer"></canvas></div>
-</section>
-
-<section id="chuxue" class="wide r">
-<div class="t"><span class="c" lang="zh-Hans">初雪</span><h2>Chuxue</h2><p class="s">Snow for Your Screen</p>
-<p>The first snow of the year, whenever you like. It settles on top of your windows and piles up along the bottom, until a small plow comes through to clear it. Santa flies over in December.</p>
-<button class="go" type="button" id="snowb">Let it snow</button>
-<p class="m">For Mac and Windows. Coming soon.</p></div>
-<div class="desk"><canvas id="snows" width="1280" height="800" aria-label="A small desktop where snow piles up on the windows and a snow plow clears it"></canvas></div>
-</section>
-
-<section class="horse" id="baima">
-<div class="t"><span class="c" lang="zh-Hans">白马</span><h2>Baima</h2><p class="s">Tranche Momentum</p>
-<p>A white horse for a patient plan. It ranks the market once a day, works in eight small slices, and most mornings tells you there is nothing to do.</p>
-<p class="m">For Mac. Still in the stable.</p></div>
-<div class="big"><img src="img/baima.webp" width="1800" height="1125" loading="lazy" alt="Baima's terminal: today's action, market health, holdings and a wall of charts"><p class="m">Shown with invented companies and made-up prices. Not investment advice.</p></div>
-</section>
-
-<footer><p>Made by Chris Vallis. <span lang="zh-Hans" style="font-family:'SVS Han',serif">小山谷</span> means small mountain valley.</p><p><a href="/privacy/">Privacy</a></p></footer>
+<main class="in">
+<h2>Ready now</h2>
+<div class="now">
+<article><div class="pic tall"><img src="/img/mingyan-dark.webp" width="640" height="1422" alt="Mingyan showing a quote from Emerson above the horizon"></div>
+<h3>A quote, and four quiet minutes</h3><p class="zh">Mingyan <span lang="zh-Hans">明言</span></p>
+<p>One good quote and a short reflection. Watch the sun cross the sky, then get on with your day.</p><p class="d">Free on the web</p>
+<div class="act"><a class="go" href="/mingyan/">Read one now</a><a class="more" href="/apps/mingyan/" aria-label="More about Mingyan">More</a></div></article>
+<article><div class="pic wide"><img src="/img/tuisong-wide.webp" width="1600" height="1000" alt="A Tuisong level with lasers, crates and SPITE the robot"></div>
+<h3>A puzzle that pushes back</h3><p class="zh">Tuisong <span lang="zh-Hans">推送</span></p>
+<p>Push the crates into place. A robot named SPITE shoves them out again.</p><p class="d">Nine levels and a daily puzzle, free on the web</p>
+<div class="act"><a class="go" href="/tuisong/">Play now</a><a class="more" href="/apps/tuisong/" aria-label="More about Tuisong">More</a></div></article>
+</div>
+<h2 id="works">In the works</h2>
+<ul class="list">
+/*LIST*/
+</ul>
 </main>
-<canvas id="snow" aria-hidden="true"></canvas>
-<div id="cat" aria-hidden="true"></div>
-<script>
-const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-// ---- the cat: the original public-domain sprites, 32 frames of 32x32
-const cat=$('cat'),K=matchMedia('(min-width:820px)').matches?2:1.6;
-const F={sit:[0,0],wash:[1,0],scratch:[2,3],yawn:[4,4],sleep:[5,6],awake:[7,7],U:[8,9],D:[10,11],L:[12,13],R:[14,15],UL:[16,17],UR:[18,19],DL:[20,21],DR:[22,23]};
-let cx=0,cy=0,mx=0,my=0,on=false,st='sleep',n=0,tick=0,dog=false,seen=false;
-const set=s=>{if(s!==st){st=s;n=0}};
-const draw=()=>{cat.hidden=!on;if(!on)return;const f=F[st][st==='sleep'?(tick>>2)&1:tick&1];cat.style.backgroundPosition=-32*f+'px 0';cat.style.transform=`translate(${Math.round(cx-16)}px,${Math.round(cy-32)}px) scale(${K})`};
-const bed=()=>{const r=$('catb').getBoundingClientRect();return[r.left+scrollX+34,r.top+scrollY+2]};
-const home=()=>{[cx,cy]=bed()};
-const goal=(x,y)=>{mx=Math.min(Math.max(x+scrollX,24),document.documentElement.clientWidth-24);my=Math.min(y+scrollY+20,document.documentElement.scrollHeight-4)};
-function step(){tick++;n++;
-  if(!on){draw();return}
-  const dx=mx-cx,dy=my-cy,d=Math.hypot(dx,dy),far=d>26;
-  if(st==='sleep'||st==='sit'||st==='wash'||st==='scratch'||st==='yawn'){
-    if(far)set('awake');
-    else if(st==='sit'&&n>5)set('wash');else if(st==='wash'&&n>12)set('scratch');else if(st==='scratch'&&n>5)set('yawn');else if(st==='yawn'&&n>7)set('sleep');
-  }else if(st==='awake'){if(n>3)set('R')}
-  else if(!far)set('sit');
-  if(!['sleep','sit','wash','scratch','yawn','awake'].includes(st)){
-    const v=Math.min(d,d>900?70:d>400?36:19);cx+=dx/d*v;cy+=dy/d*v;
-    const a=Math.atan2(dy,dx)*180/Math.PI;
-    set(a>-22&&a<=22?'R':a>22&&a<=67?'DR':a>67&&a<=112?'D':a>112&&a<=157?'DL':a<=-22&&a>-67?'UR':a<=-67&&a>-112?'U':a<=-112&&a>-157?'UL':'L');
-  }
-  draw()}
-home();draw();addEventListener('resize',()=>{if(!on){home();draw()}});addEventListener('load',()=>{if(!on){home();draw()}});document.fonts&&document.fonts.ready.then(()=>{if(!on){home();draw()}});
-setInterval(()=>{if(!document.hidden)step()},125);
-const look=(x,y)=>{if(on)goal(x,y)};
-addEventListener('pointermove',e=>look(e.clientX,e.clientY),{passive:true});
-addEventListener('pointerdown',e=>look(e.clientX,e.clientY),{passive:true});
-$('catb').onclick=e=>{on=!on;$('catb').textContent=on?(dog?'Call the dog back':'Call the cat back'):(dog?'Let the dog out':'Let the cat out');if(on)goal(e.clientX||cx+80,e.clientY||cy-scrollY);else{[cx,cy]=bed();set('sleep');draw()}};
-// ---- the snow
-const cv=$('snow'),g=cv.getContext('2d');let W,H,fl=[],want=0,run=false,drift=[],pr=1;
-const size=()=>{pr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*pr;cv.height=H*pr;g.setTransform(pr,0,0,pr,0,0);drift=new Float32Array(Math.ceil(W/4)+2)};size();addEventListener('resize',size);
-const flake=y=>({x:Math.random()*W,y,r:1+Math.random()*2.4,v:.5+Math.random()*1.1,p:Math.random()*7,w:.3+Math.random()*.7});
-function fall(){g.clearRect(0,0,W,H);
-  if(fl.length<want&&Math.random()<.7)fl.push(flake(-6));
-  g.fillStyle='#fff';g.strokeStyle='#5c708388';g.lineWidth=.6;
-  for(let i=fl.length;i--;){const f=fl[i];f.p+=.018;f.y+=f.v*(want>200?2:1);f.x+=Math.sin(f.p)*f.w;
-    const b=Math.max(0,Math.min(drift.length-1,f.x/4|0));
-    if(f.y>H-drift[b]){if(want&&drift[b]<(want>200?120:26)){for(let j=-3;j<4;j++)if(b+j>=0&&b+j<drift.length)drift[b+j]+=f.r*.16*(4-Math.abs(j))/4}
-      if(want)fl[i]=flake(-6);else fl.splice(i,1);continue}
-    g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fill();if(f.y<H)g.stroke()}
-  let deep=0;for(let i=0;i<drift.length;i++){if(!want)drift[i]*=.985;deep=Math.max(deep,drift[i])}
-  if(deep>.3){for(let i=1;i<drift.length-1;i++)drift[i]=drift[i]*.98+(drift[i-1]+drift[i+1])*.01;g.fillStyle='#eef3f6';g.beginPath();g.moveTo(0,H);for(let i=0;i<drift.length;i++)g.lineTo(i*4,H-drift[i]);g.lineTo(W,H);g.fill()}
-  if(want||fl.length||deep>.3)requestAnimationFrame(fall);else{run=false;g.clearRect(0,0,W,H)}}
-const snow=k=>{want=k;$('snowb').textContent=k?'Enough snow':'Let it snow';if(!run){run=true;fall()}};
-$('snowb').onclick=()=>{desks.go=true;snow(want?0:Math.min(150,W/7|0))};
-// ---- two small desktops. They run while they are on screen
-const desks={go:!calm};
-const WIN=[[150,150,470,330,'#eef1f3','#d5dbe0'],[700,250,430,300,'#1b232b','#2a3540'],[520,470,330,190,'#f6efe0','#e6dcc6']];
-function desktop(c,w){const k=c.createLinearGradient(0,0,0,800);k.addColorStop(0,'#1b2731');k.addColorStop(1,'#3d5163');c.fillStyle=k;c.fillRect(0,0,1280,800);
-  c.fillStyle='#2c3d4b';c.beginPath();c.moveTo(0,560);c.bezierCurveTo(260,580,420,730,640,730);c.bezierCurveTo(860,730,1040,590,1280,540);c.lineTo(1280,800);c.lineTo(0,800);c.fill();
-  c.fillStyle='#0f161ccc';c.fillRect(0,0,1280,34);c.fillStyle='#ffffffb0';for(const[x,l]of[[24,18],[62,64],[142,44],[202,52],[1130,36],[1182,74]]){c.beginPath();c.roundRect(x,12,l,10,5);c.fill()}
-  for(const[x,y,W,H,bg,bar]of w){c.save();c.shadowColor='#0008';c.shadowBlur=34;c.shadowOffsetY=14;c.fillStyle=bg;c.beginPath();c.roundRect(x,y,W,H,12);c.fill();c.restore();
-    c.fillStyle=bar;c.beginPath();c.roundRect(x,y,W,34,[12,12,0,0]);c.fill();['#e5695e','#e9b44c','#6fb56a'].forEach((q,i)=>{c.fillStyle=q;c.beginPath();c.arc(x+20+i*20,y+17,6,0,7);c.fill()});
-    c.fillStyle=bg==='#1b232b'?'#ffffff26':'#1a232c24';for(let i=0,yy=y+60;yy<y+H-24;yy+=26,i++){c.beginPath();c.roundRect(x+24,yy,(W-48)*[.9,.72,.84,.4,.78,.62,.88,.5,.7][i%9],10,5);c.fill()}}}
-const still=(cv,w)=>{const o=document.createElement('canvas');o.width=1280;o.height=800;desktop(o.getContext('2d'),w);return o};
-const run2=(id,frame)=>{const cv=$(id),c=cv.getContext('2d');let vis=false,last=0,once=false;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)requestAnimationFrame(loop)}).observe(cv);
-  let on=false;const loop=t=>{if(on&&t!==0&&t-last<0)return;if(!vis){on=false;return}const dt=Math.min(.05,(t-last)/1000||.016);last=t;if(desks.go||!once){frame(c,desks.go?dt:0,cv);once=true}requestAnimationFrame(loop)}};
-// the cat's desktop
-{const bg=still(0,WIN),im=new Image(),dg=new Image();im.src='img/neko.png';dg.src='img/dog.png';let x=330,y=690,px=900,py=300,tx=900,ty=300,acc=0,tk=0,s='sleep',m=0,user=0,rest=1.2,T=0;
- const cv=$('cats');const mv=e=>{const r=cv.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*1280;ty=(e.clientY-r.top)/r.height*800;user=T+3};cv.addEventListener('pointermove',mv);cv.addEventListener('pointerdown',mv);
- const S=q=>{if(q!==s){s=q;m=0}};
- run2('cats',(c,dt)=>{T+=dt;rest-=dt;if(T>user&&rest<0){tx=140+Math.random()*1000;ty=150+Math.random()*560;rest=Math.random()<.35?9:2.6+Math.random()*2.5}
-  const e=1-Math.exp(-dt*(T<user?18:3.2));px+=(tx-px)*e;py+=(ty-py)*e;acc+=dt;
-  while(acc>.125){acc-=.125;tk++;m++;const dx=px-x,dy=py+26-y,d=Math.hypot(dx,dy),far=d>46;
-   if(['sleep','sit','wash','scratch','yawn'].includes(s)){if(far)S('awake');else if(s==='sit'&&m>5)S('wash');else if(s==='wash'&&m>12)S('scratch');else if(s==='scratch'&&m>5)S('yawn');else if(s==='yawn'&&m>7)S('sleep')}
-   else if(s==='awake'){if(m>3)S('R')}else if(!far)S('sit');
-   if(!['sleep','sit','wash','scratch','yawn','awake'].includes(s)){const v=Math.min(d,38);x+=dx/d*v;y+=dy/d*v;const a=Math.atan2(dy,dx)*180/Math.PI;S(a>-22&&a<=22?'R':a>22&&a<=67?'DR':a>67&&a<=112?'D':a>112&&a<=157?'DL':a<=-22&&a>-67?'UR':a<=-67&&a>-112?'U':a<=-112&&a>-157?'UL':'L')}}
-  c.drawImage(bg,0,0);c.imageSmoothingEnabled=false;const f=F[s][s==='sleep'?(tk>>2)&1:tk&1];const q=dog?dg:im;if(q.complete)c.drawImage(q,f*32,0,32,32,Math.round(x-48),Math.round(y-96),96,96);
-  c.save();c.translate(px,py);c.scale(1.7,1.7);c.fillStyle='#fff';c.strokeStyle='#10161b';c.lineWidth=1.3;c.beginPath();c.moveTo(0,0);c.lineTo(0,17);c.lineTo(4,13.4);c.lineTo(6.8,19.6);c.lineTo(9.6,18.4);c.lineTo(6.9,12.4);c.lineTo(12.2,12.2);c.closePath();c.fill();c.stroke();c.restore()})}
-// the snow's desktop, with the plow
-{const bg=still(0,WIN.slice(0,2)),N=430,ground=new Float32Array(N),tops=WIN.slice(0,2).map(w=>({x:w[0]+4,y:w[1],h:new Float32Array(Math.ceil((w[2]-8)/3))})),fs=[];
- const nf=y=>({x:Math.random()*1340-30,y,r:1.4+Math.random()*3,v:44+Math.random()*70,p:Math.random()*7});for(let i=0;i<170;i++)fs.push(nf(Math.random()*800));
- for(let i=0;i<N;i++)ground[i]=10+4*Math.sin(i/31)+3*Math.sin(i/11);tops.forEach(t=>t.h.forEach((_,i)=>{const e=Math.min(i,t.h.length-1-i);t.h[i]=Math.min(7,e*.8)}));
- let plow=null,wait=5,T=0;
- const land=(h,i,a,cap)=>{for(let j=-3;j<4;j++)if(h[i+j]!==undefined&&h[i+j]<cap)h[i+j]+=a*(4-Math.abs(j))/16};
- const pile=(c,h,x0,y0)=>{c.fillStyle='#f3f7fa';c.beginPath();c.moveTo(x0,y0+1);for(let i=0;i<h.length;i++)c.lineTo(x0+i*3,y0-h[i]);c.lineTo(x0+(h.length-1)*3,y0+1);c.fill()};
- const poly=(c,q)=>{c.beginPath();q.forEach((a,i)=>i?c.lineTo(...a):c.moveTo(...a));c.closePath()};
- const gv=(c,y0,y1,a,b)=>{const g=c.createLinearGradient(0,y0,0,y1);g.addColorStop(0,a);g.addColorStop(1,b);return g};
- const cap=(c,a,b,y,h)=>{c.fillStyle='#f3f7fa';c.beginPath();c.moveTo(a,y);c.bezierCurveTo(a,y+h,a+3,y+h*1.1,a+(b-a)*.3,y+h);c.bezierCurveTo(a+(b-a)*.55,y+h*1.25,b-4,y+h*.9,b,y);c.fill()};
- // y points up in here, and the blade tip is at 184, as in the app
- function truck(c,p){const oT='#ff9a2e',oB='#d96a0b',dk='#1f2024',box=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(x,y,w,h)},rr=(x,y,w,h,r,f)=>{c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()},ci=(x,y,r,f)=>{c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,7);c.fill()};
-  c.save();c.translate(p.x-184*1.5,800);c.scale(1.5,-1.5);box(6,15,150,6,dk);
-  poly(c,[[11,21],[11,54],[87,54],[87,21]]);c.fillStyle=gv(c,54,21,oT,oB);c.fill();box(11,50,76,4,'#a84e05');cap(c,12,86,54,4);
-  poly(c,[[88,21],[88,70],[91,73],[120,73],[128,52],[130,50],[130,21]]);c.fillStyle=gv(c,73,21,oT,oB);c.fill();
-  const gl=[[96,50],[96,68],[118,68],[125,50]];poly(c,gl);c.fillStyle=gv(c,68,50,'#bfe3f7','#5f9cc4');c.fill();c.save();poly(c,gl);c.clip();poly(c,[[99,50],[104,50],[110,68],[105,68]]);c.fillStyle='#ffffff59';c.fill();
-  c.translate(107,50);c.scale(1.12,1.12);c.translate(-115.5,-50);rr(110,50,11,6,2.5,'#1d2b45');ci(115.5,57.5,3.6,'#1d2b45');c.fillStyle='#c62828';c.beginPath();c.ellipse(115.5,58.6,3.7,4.4,0,0,Math.PI);c.fill();rr(111.5,57.8,8,2,1,'#9e1d1d');ci(115.5,64,1.3,'#fff');c.restore();
-  c.strokeStyle='#0004';c.lineWidth=.8;c.beginPath();c.moveTo(96,22);c.lineTo(96,48);c.lineTo(124,48);c.stroke();rr(112,40,6,2,1,dk);cap(c,91,119,73,3.5);
-  const lit=Math.sin(T*11)>0;if(lit){const g=c.createRadialGradient(110,77.5,0,110,77.5,26);g.addColorStop(0,'#ffa6008c');g.addColorStop(1,'#ffa60000');c.fillStyle=g;c.fillRect(80,50,60,60)}
-  c.fillStyle=lit?'#ffa000':'#8a5200';c.beginPath();c.moveTo(106.4,74.5);c.lineTo(106.4,77);c.arc(110,77,3.6,Math.PI,0,true);c.lineTo(113.6,74.5);c.fill();rr(-3,15.6,11,2.6,1.2,'#8a9098');
-  poly(c,[[130,21],[130,50],[150,46],[154,40],[154,21]]);c.fillStyle=gv(c,50,21,oT,oB);c.fill();box(150,27,4,2,dk);box(150,31,4,2,dk);rr(148.6,35.2,6,6,1.2,dk);rr(149.6,36.2,4.4,4,.8,'#fff3b0');
-  box(152,12,12,6,dk);c.strokeStyle='#c3c8ce';c.lineWidth=2.5;c.beginPath();c.moveTo(156,18);c.lineTo(166,34);c.stroke();
-  c.save();c.translate(-3,0);c.beginPath();c.moveTo(164,0);c.lineTo(180,0);c.bezierCurveTo(170,17.5,172,40,184,50);c.lineTo(175,51);c.bezierCurveTo(166,35,162,15,164,0);c.closePath();c.fillStyle=gv(c,50,0,oT,'#c45f08');c.fill();c.strokeStyle='#0007';c.lineWidth=1.2;c.stroke();box(163,0,19,3,dk);
-  if(p.load>.5){const q=Math.min(28,5+Math.sqrt(p.load)*2.4);c.beginPath();c.rect(0,0,400,200);c.save();c.clip();c.fillStyle='#f3f7fa';c.beginPath();c.ellipse(178-q*.2+q*.8,-q*.35+q*.65,q*.8,q*.65,0,0,7);c.fill();c.restore()}c.restore();
-  for(const X of[40,132]){ci(X,15,15,'#18191c');c.save();c.translate(X,15);c.rotate(-p.go/22);c.fillStyle='#2c2e33';for(let k=0;k<14;k++){c.rotate(Math.PI/7);c.fillRect(12.8,-1.4,2.4,2.8)}c.fillStyle='#a7adb4';c.beginPath();c.arc(0,0,7.8,0,7);c.fill();c.fillStyle='#5d636b';for(let k=0;k<6;k++){c.rotate(Math.PI/3);c.beginPath();c.arc(4.8,0,.9,0,7);c.fill()}c.beginPath();c.arc(0,0,2.4,0,7);c.fill();c.restore();c.strokeStyle=dk;c.lineWidth=2.2;c.beginPath();c.arc(X,15,17.5,Math.PI/9,Math.PI*8/9);c.stroke()}
-  c.restore()}
- run2('snows',(c,dt)=>{T+=dt;wait-=dt;
-  for(const f of fs){f.p+=dt*1.6;f.y+=f.v*dt;f.x+=Math.sin(f.p)*16*dt+7*dt;let hit=false;
-   for(const t of tops){const i=(f.x-t.x)/3|0;if(i>=0&&i<t.h.length&&f.y>t.y-t.h[i]&&f.y-f.v*dt<=t.y-t.h[i]+2){const e=Math.min(i,t.h.length-1-i);land(t.h,i,f.r*.5,Math.min(20,e*1.1));hit=true;break}}
-   if(!hit){const i=Math.max(0,Math.min(N-1,f.x/3|0));if(f.y>800-ground[i]){land(ground,i,f.r*.8,44);hit=true}}if(hit)Object.assign(f,nf(-8))}
-  for(let i=1;i<N-1;i++)ground[i]=ground[i]*.96+(ground[i-1]+ground[i+1])*.02;
-  if(!plow&&wait<0)plow={x:-10,go:0,load:0};
-  if(plow){const v=150*dt;plow.x+=v;plow.go+=v;const e=Math.min(N,(plow.x-6)/3|0);for(let i=Math.max(0,e-8);i<e;i++){plow.load+=ground[i]*.12;ground[i]=Math.min(ground[i],1.5)}if(plow.x>1280+300){plow=null;wait=13}}
-  c.drawImage(bg,0,0);tops.forEach(t=>pile(c,t.h,t.x,t.y));pile(c,ground,0,800);if(plow)truck(c,plow);
-  c.fillStyle='#fff';for(const f of fs){c.globalAlpha=.55+f.r*.1;c.beginPath();c.arc(f.x,f.y,f.r,0,7);c.fill()}c.globalAlpha=1})}
-// ---- if you are reading this you have already found them
-$('xiao').onclick=()=>{const b=$('xiao');b.k=(b.k||0)+1;b.style.transform=b.k%5?`scale(${[1,.72,.5,.32,.18][b.k%5]})`:''};
-$('shan').onclick=()=>$('sky').classList.toggle('up');
-$('gu').onclick=()=>{const r=$('gu').getBoundingClientRect(),s=$('sky').getBoundingClientRect();for(let i=0;i<4;i++)setTimeout(()=>{const e=document.createElement('span');e.className='echo';e.lang='zh-Hans';e.textContent='谷';e.style.left=r.left-s.left+(i%2?26:-26)*i+'px';e.style.top=r.top-s.top+'px';$('sky').append(e);setTimeout(()=>e.remove(),2300)},i*420)};
-let taps=0;$('sun').onclick=()=>{if(++taps===7){taps=0;snow(want>200?0:420)}};
-let typed='';addEventListener('keydown',e=>{if(e.key.length!==1)return;typed=(typed+e.key.toLowerCase()).slice(-6);
-  if(typed.endsWith('snow'))snow(want?0:420);
-  if(typed.endsWith('woof')||typed.endsWith('meow')){dog=typed.endsWith('woof');cat.style.backgroundImage=`url(img/${dog?'dog':'neko'}.png)`;if(!on)$('catb').click();else $('catb').textContent=dog?'Call the dog back':'Call the cat back'}});
-</script>
+<footer><div class="in"><div><p>Made by Chris Vallis. <span lang="zh-Hans">小山谷</span> means small mountain valley.</p><nav aria-label="Site"><a href="mailto:info@smallvalleysoftware.com">Contact</a><a href="/privacy/">Privacy</a></nav></div></div></footer>
+<canvas id="snow" aria-hidden="true"></canvas><div id="cat" aria-hidden="true" hidden></div>
+<script src="/js/toys.js"></script>
+<script src="/js/home.js"></script>
 </body>
 </html>
